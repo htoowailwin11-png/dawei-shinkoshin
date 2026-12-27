@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ထားဝယ် ရွှေတောင်စားနှင့် ရှင်ကိုးရှင် ဘုရားဖူးလမ်းညွှန်</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta id="themeColorMeta" name="theme-color" content="#5C1624" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Sans Myanmar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            myanmar: ['"Noto Sans Myanmar"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS: LIVE LIGHT / DARK THEME + FONT SCALING
+       ========================================================= */
+    :root,
+    [data-theme="light"] {
+      --font-scale: 1;
+      --bg-outer: #EAE2D7;
+      --bg-canvas: #F8F4EE;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #F2ECE2;
+      --bg-glass: rgba(255, 255, 255, 0.84);
+      --bg-header: rgba(92, 22, 36, 0.94);
+      --text-primary: #241216;
+      --text-secondary: #5B464B;
+      --text-muted: #8A7479;
+      --accent: #5C1624;
+      --accent-strong: #3B0B15;
+      --gold: #C9932B;
+      --gold-bright: #E8BE62;
+      --gold-soft: rgba(201, 147, 43, 0.14);
+      --border-subtle: rgba(92, 22, 36, 0.12);
+      --border-gold: rgba(201, 147, 43, 0.34);
+      --hero-grad: linear-gradient(135deg, #4B101C 0%, #7A1E30 58%, #2E0911 100%);
+      --gold-grad: linear-gradient(135deg, #F0CB78 0%, #D19B32 55%, #A57219 100%);
+      --dock-bg: rgba(255, 255, 255, 0.9);
+      --shadow-card: 0 10px 28px -12px rgba(59, 11, 21, 0.12);
+      --shadow-dock: 0 14px 34px rgba(59, 11, 21, 0.18);
+      --ambient-a: rgba(201, 147, 43, 0.12);
+      --ambient-b: rgba(92, 22, 36, 0.08);
+      --toast-bg: #3B0B15;
+      --toast-text: #FFF8E7;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #050405;
+      --bg-canvas: #0D090C;
+      --bg-surface: #171116;
+      --bg-surface-2: #221820;
+      --bg-glass: rgba(23, 17, 22, 0.84);
+      --bg-header: rgba(13, 9, 12, 0.88);
+      --text-primary: #F6EFE6;
+      --text-secondary: #C8B8BE;
+      --text-muted: #8E7B83;
+      --accent: #E5C170;
+      --accent-strong: #F6DF9F;
+      --gold: #E5C170;
+      --gold-bright: #FFF0C2;
+      --gold-soft: rgba(229, 193, 112, 0.16);
+      --border-subtle: rgba(229, 193, 112, 0.16);
+      --border-gold: rgba(229, 193, 112, 0.36);
+      --hero-grad: linear-gradient(135deg, #270B14 0%, #160D13 55%, #0B080A 100%);
+      --gold-grad: linear-gradient(135deg, #FFF0C2 0%, #E5C170 52%, #B58934 100%);
+      --dock-bg: rgba(22, 16, 21, 0.88);
+      --shadow-card: 0 16px 38px -14px rgba(0, 0, 0, 0.72);
+      --shadow-dock: 0 18px 42px rgba(0, 0, 0, 0.82);
+      --ambient-a: rgba(229, 193, 112, 0.12);
+      --ambient-b: rgba(130, 27, 54, 0.22);
+      --toast-bg: #1D141B;
+      --toast-text: #F6DF9F;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans Myanmar', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    /* Dynamic Font Scaling for Guide Content */
+    #mainContent {
+      font-size: calc(1rem * var(--font-scale));
+    }
+    .guide-text {
+      font-size: calc(0.875rem * var(--font-scale));
+      line-height: 1.78;
+    }
+    .guide-text-sm {
+      font-size: calc(0.75rem * var(--font-scale));
+      line-height: 1.65;
+    }
+    .guide-title {
+      font-size: calc(1rem * var(--font-scale));
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 8% 3%, var(--ambient-a), transparent 36%),
+        radial-gradient(circle at 92% 16%, var(--ambient-b), transparent 40%),
+        radial-gradient(circle at 50% 96%, var(--ambient-a), transparent 44%);
+      position: relative;
+      padding-bottom: 108px;
+      box-shadow: 0 0 70px rgba(0, 0, 0, 0.14);
+      transition: background-color 0.28s ease;
+    }
+
+    .surface-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.28s ease;
+    }
+    .surface-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-gold);
+    }
+    .surface-card-hover:active {
+      transform: scale(0.986);
+    }
+
+    .glass-bar {
+      background: var(--bg-header);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .hero-surface {
+      background: var(--hero-grad);
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-card);
+    }
+
+    .gold-btn {
+      background: var(--gold-grad);
+      color: #241014;
+    }
+
+    .text-accent-adaptive {
+      color: var(--accent);
+    }
+    .text-secondary-adaptive {
+      color: var(--text-secondary);
+    }
+    .text-muted-adaptive {
+      color: var(--text-muted);
+    }
+    .bg-surface-2 {
+      background: var(--bg-surface-2);
+    }
+    .border-gold-adaptive {
+      border-color: var(--border-gold);
+    }
+
+    .input-adaptive {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-gold);
+    }
+    .input-adaptive::placeholder {
+      color: var(--text-muted);
+    }
+    .input-adaptive:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-surface-2); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Motion */
+    .fade-in {
+      animation: fadeSlide 0.26s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Theme Toggle Switch Thumb */
+    .theme-switch-track {
+      position: relative;
+      width: 48px;
+      height: 24px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(240, 203, 120, 0.55);
+      transition: background-color 0.25s ease;
+    }
+    .theme-switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: var(--gold-grad);
+      color: #241014;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    [data-theme="dark"] .theme-switch-thumb {
+      transform: translateX(24px);
+    }
+
+    /* Route Timeline */
+    .passport-rail::before {
+      content: '';
+      position: absolute;
+      left: 25px;
+      top: 28px;
+      bottom: 28px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold-bright), var(--gold), transparent);
+      opacity: 0.6;
+    }
+
+    .history-rail::before {
+      content: '';
+      position: absolute;
+      left: 17px;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), var(--accent), transparent);
+      opacity: 0.55;
+    }
+
+    /* Lightbox Zoom */
+    .lightbox-img {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+    .lightbox-img.zoomed {
+      transform: scale(2);
+      cursor: zoom-out;
+    }
+
+    /* Floating Dock */
+    .floating-dock {
+      background: var(--dock-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-dock);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app" class="app-shell">
+    <!-- Compact Glass Top Header with Font Size Control + Live Light/Dark Switch -->
+    <header class="sticky top-0 z-30 glass-bar text-white">
+      <div class="px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 cursor-pointer min-w-0" onclick="switchTab('home')">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl gold-btn p-[1.5px] flex-shrink-0 shadow-md">
+            <svg viewBox="0 0 64 64" class="w-full h-full rounded-[14px] bg-[#26080F] p-1" fill="none">
+              <line x1="32" y1="4" x2="32" y2="12" stroke="#FFF0C2" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="32" cy="5" r="2" fill="#FFF0C2"/>
+              <path d="M23 22H41L46 38H18L23 22Z" fill="#E5C170"/>
+              <rect x="13" y="39" width="38" height="5" rx="2" fill="#F0CB78"/>
+              <rect x="9" y="45" width="46" height="5" rx="2" fill="#B88F3C"/>
+              <path d="M10 55C16 51 22 59 28 55C34 51 40 59 46 55" stroke="#FFF0C2" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="leading-tight min-w-0">
+            <h1 class="text-xs sm:text-sm font-bold text-[#F6DF9F] truncate">ထားဝယ် ရွှေတောင်စားနှင့်</h1>
+            <p class="text-[10.5px] sm:text-xs font-medium text-white/90 truncate">ရှင်ကိုးရှင် ဘုရားဖူးလမ်းညွှန်</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+          <!-- Adjustable Guide Text Size Control (A- / % / A+) -->
+          <div class="flex items-center bg-white/10 border border-[#E5C170]/35 rounded-full px-1 py-0.5 gap-0.5" title="လမ်းညွှန်စာသား အရွယ်အစား ချိန်ညှိရန်">
+            <button
+              type="button"
+              id="fontDecBtn"
+              onclick="stepFontScale(-1)"
+              class="w-6 h-6 rounded-full hover:bg-white/20 text-[11px] font-bold flex items-center justify-center transition"
+              aria-label="စာသားသေးရန်"
+            >A-</button>
+            <span id="fontScaleLabel" class="text-[10px] font-bold text-[#F6DF9F] min-w-[30px] text-center select-none">100%</span>
+            <button
+              type="button"
+              id="fontIncBtn"
+              onclick="stepFontScale(1)"
+              class="w-6 h-6 rounded-full hover:bg-white/20 text-[11px] font-bold flex items-center justify-center transition"
+              aria-label="စာသားကြီးရန်"
+            >A+</button>
+          </div>
+
+          <!-- Live Theme Toggle Switch -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            onclick="toggleTheme()"
+            aria-label="Light / Dark Mode ပြောင်းရန်"
+            title="Light / Dark Mode ပြောင်းရန်"
+            class="flex items-center gap-1 px-1 py-0.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 transition"
+          >
+            <span class="theme-switch-track">
+              <span id="themeThumb" class="theme-switch-thumb">
+                <i id="themeIcon" class="fa-solid fa-sun"></i>
+              </span>
+            </span>
+          </button>
+
+          <button id="headerAdminBadge" onclick="switchTab('admin')" class="text-xs bg-white/10 hover:bg-white/20 border border-[#E5C170]/40 px-2.5 sm:px-3 py-1.5 rounded-full flex items-center gap-1.5 transition text-[#F6DF9F]">
+            <i class="fa-solid fa-shield-halved text-[11px]"></i>
+            <span class="hidden sm:inline font-medium">Admin</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Toast -->
+    <div id="toast" style="background: var(--toast-bg); color: var(--toast-text);" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl shadow-2xl border border-[#E5C170]/45 text-xs sm:text-sm flex items-center gap-2.5 max-w-[92vw]">
+      <i class="fa-solid fa-circle-check text-[#E5C170] flex-shrink-0"></i>
+      <span id="toastMsg" class="font-medium">လုပ်ဆောင်မှု အောင်မြင်ပါသည်</span>
+    </div>
+
+    <!-- Main View -->
+    <main id="mainContent" class="p-4 sm:p-5 fade-in"></main>
+
+    <!-- Centered Floating Pill Dock Navigation -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-24px)] max-w-[540px]">
+      <nav class="floating-dock rounded-[26px] p-1.5">
+        <div class="grid grid-cols-4 gap-1">
+          <button data-tab="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-[20px] transition">
+            <i class="fa-solid fa-house text-sm mb-0.5"></i>
+            <span class="text-[10.5px] font-semibold">ပင်မ</span>
+          </button>
+          <button data-tab="shinkoshin" onclick="switchTab('shinkoshin')" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-[20px] transition">
+            <i class="fa-solid fa-dharmachakra text-sm mb-0.5"></i>
+            <span class="text-[10.5px] font-semibold">ရှင်ကိုးရှင်</span>
+          </button>
+          <button data-tab="gallery" onclick="switchTab('gallery')" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-[20px] transition">
+            <i class="fa-solid fa-images text-sm mb-0.5"></i>
+            <span class="text-[10.5px] font-semibold">ဓာတ်ပုံများ</span>
+          </button>
+          <button data-tab="admin" onclick="switchTab('admin')" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-[20px] transition">
+            <i class="fa-solid fa-user-gear text-sm mb-0.5"></i>
+            <span class="text-[10.5px] font-semibold">Admin</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Full-Screen Lightbox Modal with Single-Photo Zoom -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-lg flex flex-col justify-between">
+    <div class="flex items-center justify-between px-4 py-3 text-white border-b border-white/10">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm min-w-0">
+        <span id="lightboxCounter" class="px-2.5 py-0.5 rounded-full gold-btn font-bold text-[11px]">1 / 1</span>
+        <span id="lightboxTitle" class="font-semibold truncate">ဘုရားအမည်</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="toggleLightboxZoom()" class="px-3 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center gap-1.5 text-xs font-semibold text-[#F6DF9F]" title="အကြီးချဲ့/ပြန်ချုံ့">
+          <i id="zoomIcon" class="fa-solid fa-magnifying-glass-plus text-sm"></i>
+          <span id="zoomLabel" class="hidden sm:inline">ချဲ့ကြည့်မည်</span>
+        </button>
+        <button onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-red-600 flex items-center justify-center" title="ပိတ်ရန်">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1 flex items-center justify-center relative overflow-hidden p-4 select-none" onclick="if(event.target === this) closeLightbox()">
+      <button onclick="prevLightbox()" class="absolute left-3 sm:left-6 z-10 w-10 h-10 rounded-full bg-black/65 border border-white/20 text-white hover:bg-[#5C1624] flex items-center justify-center">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <div id="lightboxStage" class="max-w-full max-h-full flex items-center justify-center overflow-auto">
+        <img id="lightboxImage" src="" alt="ဘုရားဓာတ်ပုံ" onclick="toggleLightboxZoom()" class="lightbox-img max-h-[74vh] max-w-[92vw] rounded-2xl object-contain cursor-zoom-in shadow-2xl" />
+      </div>
+      <button onclick="nextLightbox()" class="absolute right-3 sm:right-6 z-10 w-10 h-10 rounded-full bg-black/65 border border-white/20 text-white hover:bg-[#5C1624] flex items-center justify-center">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <div class="px-4 py-3 text-center text-white/90 text-xs sm:text-sm bg-black/75 border-t border-white/10">
+      <p id="lightboxCaption"></p>
+      <p class="text-[11px] text-white/50 mt-1">ဓာတ်ပုံကို နှိပ်၍ (သို့) ညာဘက်အပေါ် ခလုတ်နှိပ်၍ တစ်ပုံချင်း အကြီးချဲ့ (Zoom) ကြည့်နိုင်ပါသည်</p>
+    </div>
+  </div>
+
+  <!-- YouTube Video Modal -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl w-full max-w-2xl overflow-hidden border border-gold-adaptive">
+      <div class="flex items-center justify-between px-4 py-3.5 border-b border-gold-adaptive">
+        <div class="flex items-center gap-2.5 text-sm font-bold">
+          <i class="fa-brands fa-youtube text-red-500 text-lg"></i>
+          <span id="videoModalTitle">ဗီဒီယိုမှတ်တမ်း</span>
+        </div>
+        <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-surface-2 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="aspect-video bg-black w-full">
+        <iframe id="videoIframe" class="w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-secondary-adaptive">
+        <span>YouTube တိုက်ရိုက်ကြည့်ရှုရန် အဆင်မပြေပါက ဘေးပါခလုတ်ကိုနှိပ်ပါ</span>
+        <a id="videoExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold flex items-center gap-1.5">
+          <i class="fa-brands fa-youtube"></i> YouTube တွင်ဖွင့်ရန်
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl max-w-sm w-full p-6 border border-gold-adaptive">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-2xl bg-red-500/15 text-red-500 flex items-center justify-center">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 class="font-bold text-base" id="confirmTitle">အတည်ပြုပါ</h3>
+      </div>
+      <p class="text-sm text-secondary-adaptive mb-5" id="confirmMessage">ဖျက်ပစ်ရန် သေချာပါသလား?</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeConfirm()" class="px-4 py-2 rounded-xl bg-surface-2 text-sm font-semibold">မဖျက်ပါ</button>
+        <button id="confirmOkBtn" class="px-4 py-2 rounded-xl bg-red-600 text-white text-sm font-bold">အတည်ပြုမည်</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. STORAGE KEYS, THEME SWITCHER & FONT SCALE CONTROLLER
+    // =========================================================
+    const STORAGE_KEY = 'dawei_shinkoshin_pagodas_v1';
+    const ADMIN_PIN = '1234';
+    const PIN_STORAGE_KEY = 'dawei_shinkoshin_admin_pin_v1';
+    const THEME_STORAGE_KEY = 'dawei_shinkoshin_theme_v1';
+    const FONT_SCALE_STORAGE_KEY = 'dawei_shinkoshin_font_scale_v1';
+    const VISITED_STORAGE_KEY = 'dawei_shinkoshin_visited_v1';
+
+    const FONT_SCALES = [
+      { value: 0.9, label: '90%' },
+      { value: 1.0, label: '100%' },
+      { value: 1.12, label: '112%' },
+      { value: 1.25, label: '125%' }
+    ];
+
+    let currentTheme = loadTheme();
+    let currentFontScaleIndex = loadFontScaleIndex();
+
+    function loadTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved === 'dark' || saved === 'light') return saved;
+      } catch (e) {}
+      return 'light';
+    }
+
+    function applyTheme(theme, notify = false) {
+      currentTheme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      try { localStorage.setItem(THEME_STORAGE_KEY, currentTheme); } catch (e) {}
+
+      const meta = document.getElementById('themeColorMeta');
+      if (meta) meta.setAttribute('content', currentTheme === 'dark' ? '#0D090C' : '#5C1624');
+
+      const icon = document.getElementById('themeIcon');
+      if (icon) icon.className = currentTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+
+      updateNavHighlight();
+      if (notify) {
+        showToast(currentTheme === 'dark' ? 'Dark Mode သို့ ပြောင်းလဲပြီးပါပြီ' : 'Light Mode သို့ ပြောင်းလဲပြီးပါပြီ');
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+    }
+
+    function loadFontScaleIndex() {
+      try {
+        const saved = parseFloat(localStorage.getItem(FONT_SCALE_STORAGE_KEY));
+        const idx = FONT_SCALES.findIndex(s => Math.abs(s.value - saved) < 0.01);
+        if (idx !== -1) return idx;
+      } catch (e) {}
+      return 1; // Default 1.0 (100%)
+    }
+
+    function applyFontScale(idx, notify = false) {
+      currentFontScaleIndex = Math.max(0, Math.min(FONT_SCALES.length - 1, idx));
+      const scale = FONT_SCALES[currentFontScaleIndex];
+      document.documentElement.style.setProperty('--font-scale', scale.value);
+      try { localStorage.setItem(FONT_SCALE_STORAGE_KEY, String(scale.value)); } catch (e) {}
+
+      const lbl = document.getElementById('fontScaleLabel');
+      if (lbl) lbl.textContent = scale.label;
+
+      const dec = document.getElementById('fontDecBtn');
+      const inc = document.getElementById('fontIncBtn');
+      if (dec) dec.style.opacity = currentFontScaleIndex === 0 ? '0.4' : '1';
+      if (inc) inc.style.opacity = currentFontScaleIndex === FONT_SCALES.length - 1 ? '0.4' : '1';
+
+      if (notify) {
+        showToast(`စာသားအရွယ်အစား ${scale.label} သို့ ချိန်ညှိပြီးပါပြီ`);
+      }
+    }
+
+    function stepFontScale(delta) {
+      const next = currentFontScaleIndex + delta;
+      if (next < 0 || next >= FONT_SCALES.length) return;
+      applyFontScale(next, true);
+    }
+
+    function getAdminPin() {
+      try { return localStorage.getItem(PIN_STORAGE_KEY) || ADMIN_PIN; } catch (e) { return ADMIN_PIN; }
+    }
+
+    function loadVisited() {
+      try {
+        const raw = localStorage.getItem(VISITED_STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    let visitedSet = loadVisited();
+
+    function toggleVisited(id, ev) {
+      if (ev) ev.stopPropagation();
+      if (visitedSet.has(id)) visitedSet.delete(id);
+      else visitedSet.add(id);
+      try { localStorage.setItem(VISITED_STORAGE_KEY, JSON.stringify([...visitedSet])); } catch (e) {}
+      showToast(visitedSet.has(id) ? 'ဖူးမြော်ပြီးစာရင်းတွင် မှတ်သားပြီးပါပြီ' : 'မှတ်သားမှု ပယ်ဖျက်ပြီးပါပြီ');
+      render();
+    }
+
+    // =========================================================
+    // 2. DEFAULT VERIFIED DATASET (10 PAGODAS)
+    // =========================================================
+    function makePagodaArt(title, subtitle, palette = ['#4B101C', '#8B2635', '#E5C170'], style = 'town') {
+      const [c1, c2, gold] = palette;
+      const bgExtra = style === 'sea'
+        ? `<path d="M0 306 Q150 280 300 306 T600 306 L600 400 L0 400 Z" fill="#0F3A4D" opacity="0.82"/>
+           <path d="M0 330 Q140 310 280 330 T600 330 L600 400 L0 400 Z" fill="#092433" opacity="0.9"/>`
+        : style === 'hill'
+        ? `<path d="M0 316 L155 214 L310 284 L465 202 L600 296 L600 400 L0 400 Z" fill="#182B24" opacity="0.82"/>`
+        : `<path d="M0 324 Q300 280 600 324 L600 400 L0 400 Z" fill="#1C0A11" opacity="0.85"/>`;
+
+      const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="68%" stop-color="${c2}"/>
+            <stop offset="100%" stop-color="#140A0E"/>
+          </linearGradient>
+          <radialGradient id="halo" cx="50%" cy="42%" r="40%">
+            <stop offset="0%" stop-color="#FFF2CC" stop-opacity="0.78"/>
+            <stop offset="45%" stop-color="${gold}" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="${gold}" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="600" height="400" fill="url(#sky)"/>
+        <circle cx="300" cy="176" r="158" fill="url(#halo)"/>
+        ${bgExtra}
+        <line x1="300" y1="48" x2="300" y2="90" stroke="#FFF2CC" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="300" cy="46" r="5" fill="#FFF2CC"/>
+        <polygon points="300,76 320,144 280,144" fill="${gold}"/>
+        <path d="M262 144 L338 144 L362 225 L238 225 Z" fill="#F2CB78"/>
+        <rect x="200" y="232" width="200" height="22" rx="4" fill="${gold}"/>
+        <rect x="164" y="256" width="272" height="24" rx="5" fill="#9A6B18"/>
+        <rect x="134" y="282" width="332" height="22" rx="4" fill="#6E4B10"/>
+        <polygon points="184,220 195,256 173,256" fill="#F2CB78"/>
+        <polygon points="416,220 427,256 405,256" fill="#F2CB78"/>
+        <rect x="28" y="324" width="544" height="54" rx="16" fill="#0D090C" fill-opacity="0.76" stroke="${gold}" stroke-opacity="0.35"/>
+        <text x="300" y="349" font-family="Noto Sans Myanmar, sans-serif" font-size="18" font-weight="bold" fill="#F6DF9F" text-anchor="middle">${title}</text>
+        <text x="300" y="369" font-family="Noto Sans Myanmar, sans-serif" font-size="11.5" fill="#F6EFE6" opacity="0.85" text-anchor="middle">${subtitle}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_PAGODAS = [
+      {
+        id: 'shwe-taung-sar',
+        order: 0,
+        isShinKoShin: false,
+        category: 'town',
+        categoryLabel: 'ထားဝယ်မြို့တွင်း',
+        name: 'ရွှေတောင်စားဘုရားကြီး',
+        subtitle: 'လောကမာရဇိန် ရွှေတောင်စားစေတီတော်မြတ်ကြီး',
+        location: 'ထားဝယ်မြို့လယ်၊ တနင်္သာရီတိုင်းဒေသကြီး',
+        distance: 'မြို့လယ်ခေါင် (0 မိုင်)',
+        travelTime: '၅ - ၁၀ မိနစ်',
+        openingHours: 'နံနက် ၄:၃၀ မှ ည ၉:၀၀ အထိ',
+        festivalDate: 'တန်ဆောင်မုန်းလပြည့် (ဗုဒ္ဓပူဇနိယပွဲတော်)',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shwe+Taung+Sar+Pagoda+Dawei',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=ရွှေတောင်စားဘုရား+ထားဝယ်',
+        youtubeEmbedId: 'dQw4w9WgXcQ',
+        useExternalVideoOnly: true,
+        highlights: [
+          'ထားဝယ်မြို့၏ အဓိကကျက်သရေဆောင် ဗဟိုစေတီတော်',
+          'သမိုင်းဝင် ကျောက်စာနှင့် ရှေးဟောင်းသာသနိက အဆောက်အဦများ',
+          'နှစ်စဉ် တန်ဆောင်မုန်းလပြည့် ပွဲတော်ကြီး အလွန်စည်ကား',
+          'လောကမာရဇိန် ဘွဲ့တော်ဖြင့် ထင်ရှားကျော်ကြား'
+        ],
+        historyQuote: '“ထားဝယ်မြို့၏ နှလုံးသားသဖွယ် တည်ရှိပြီး ဘုရားဖူးတိုင်း အဦးဆုံး ဝင်ရောက်ဖူးမြော်လေ့ရှိရာ သမိုင်းဝင် စေတီတော်မြတ်ကြီး”',
+        historyChapters: [
+          {
+            era: 'သာဂရမြို့ခေတ်ဦး',
+            title: 'စတင်တည်ထားကိုးကွယ်မှု',
+            body: 'ထားဝယ်ဒေသ၏ ရှေးဟောင်းသမိုင်းအရ မြန်မာသက္ကရာဇ် ၁၁၁၆ ခုနှစ်ခန့်တွင် ထားဝယ်မြို့တည် နန်းတည်မင်းများနှင့် ပြည်သူများ စုပေါင်း၍ လောကမာရဇိန် ရွှေတောင်စားစေတီတော်ကို တည်ထားကိုးကွယ်ခဲ့ကြောင်း သမိုင်းမှတ်တမ်းများတွင် ဖော်ပြကြသည်။'
+          },
+          {
+            era: 'ဘုရားဘွဲ့တော် ဖြစ်ပေါ်လာပုံ',
+            title: 'ရွှေတောင်စား ဟူသော ဘွဲ့တော်',
+            body: 'မြို့တော်၏ အချက်အချာ ရွှေတောင်ကုန်းမြင့်ထက်တွင် တည်ရှိသောကြောင့် လည်းကောင်း၊ ဒေသခံပြည်သူတို့၏ ကြည်ညိုသဒ္ဓါတရား အကြီးမားဆုံးသော ဘုရားကြီးဖြစ်သောကြောင့် လည်းကောင်း “ရွှေတောင်စားဘုရားကြီး” ဟု ထင်ရှားခဲ့သည်။'
+          },
+          {
+            era: 'ယနေ့ခေတ် စည်ကားမှု',
+            title: 'တန်ဆောင်မုန်း ဗုဒ္ဓပူဇနိယပွဲ',
+            body: 'နှစ်စဉ် တန်ဆောင်မုန်းလဆန်းပိုင်းမှ လပြည့်ကျော်အထိ နှစ်ကျိပ်ရှစ်ဆူ ဘုရားလှည့်လည်ပွဲနှင့် ပူဇော်ပွဲကြီးကို စည်ကားသိုက်မြိုက်စွာ ကျင်းပလေ့ရှိပြီး အနယ်နယ်အရပ်ရပ်မှ ဘုရားဖူးများ လာရောက်ကြသည်။'
+          }
+        ],
+        routeSteps: [
+          'ထားဝယ်မြို့လယ် နာရီစင်နှင့် မြို့မဈေးအနီးမှ လမ်းလျှောက်၍ သို့မဟုတ် ဆိုင်ကယ်/သုံးဘီးဖြင့် အလွယ်တကူ သွားရောက်နိုင်ပါသည်။',
+          'ရွှေတောင်စားလမ်းမကြီးအတိုင်း တည့်တည့်ဝင်ရောက်ပါက အရှေ့ဘက်စောင်းတန်းမုခ်ဦးသို့ ရောက်ရှိပါမည်။'
+        ],
+        photos: [
+          {
+            url: makePagodaArt('ရွှေတောင်စားစေတီတော်', 'လောကမာရဇိန် - ထားဝယ်မြို့လယ်', ['#4B101C', '#8B2635', '#E5C170'], 'town'),
+            caption: 'လောကမာရဇိန် ရွှေတောင်စားစေတီတော်မြတ်ကြီး၏ အရှေ့ဘက်မြင်ကွင်း'
+          },
+          {
+            url: makePagodaArt('ညနေခင်း ရွှေရောင်လွှမ်းချိန်', 'တန်ဆောင်မုန်းပွဲတော် ဗဟိုစေတီ', ['#2E0911', '#6E1D2B', '#F6DF9F'], 'town'),
+            caption: 'ညနေဆည်းဆာချိန်တွင် ရွှေရောင်တောက်ပနေသော ရွှေတောင်စားဘုရားကြီး'
+          }
+        ]
+      },
+      {
+        id: 'shin-muttee',
+        order: 1,
+        isShinKoShin: true,
+        category: 'town',
+        categoryLabel: 'ထားဝယ်အနီး',
+        name: 'ရှင်မုတ္ထီး',
+        subtitle: 'ရှင်ကိုးရှင် (၁) - ရေမျောဆင်းတုတော်မြတ်',
+        location: 'ရှင်မုတ္ထီးကျေးရွာ၊ ထားဝယ်မြို့တောင်ဘက်',
+        distance: '၆ မိုင်ခန့်',
+        travelTime: '၁၅ - ၂၀ မိနစ်',
+        openingHours: 'နံနက် ၅:၀၀ မှ ည ၈:၀၀ အထိ',
+        festivalDate: 'တပေါင်းလပြည့် / တန်ခူးလ',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shin+Muttee+Pagoda+Dawei',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=ရှင်မုတ္ထီးဘုရား+ထားဝယ်',
+        useExternalVideoOnly: true,
+        highlights: [
+          'ထားဝယ်ရှင်ကိုးရှင်တွင် အထင်ရှားဆုံးသော တစ်ဆူ',
+          'ရေမျောလာသော ဗုဒ္ဓဆင်းတုတော်ဟု သမိုင်းတွင်သည်',
+          'ဆုတောင်းပြည့် ဘုရားအဖြစ် အလွန်ယုံကြည်ကြသည်',
+          'ဘုရားရင်ပြင်တော် ကျယ်ဝန်းပြီး ရှေးဟောင်းလက်ရာများစွာရှိ'
+        ],
+        historyQuote: '“ပင်လယ်ရေပြင်ကို ဖြတ်သန်း၍ ထားဝယ်ဒေသသို့ ဆိုက်ရောက်လာခဲ့သော သမိုင်းဝင် ဆင်းတုတော်မြတ်”',
+        historyChapters: [
+          {
+            era: 'သီဟိုဠ်-သုဝဏ္ဏဘူမိ ခေတ်',
+            title: 'ပင်လယ်ပြင်မှ မျောလာသော ဘုရားရှင်',
+            body: 'သမိုင်းဒဏ္ဍာရီနှင့် မော်ကွန်းများအရ သာသနာနှစ် အစောပိုင်းကာလတွင် ရေထဲ၌မျောပါလာသော ရုပ်ပွားတော်မြတ်ကို ရှင်မုတ္ထီးရွာသားတို့က ကြည်ညိုစွာ ပင့်ဆောင်ကိုးကွယ်ရာမှ စတင်ခဲ့သည်။'
+          },
+          {
+            era: 'ရှင်မုတ္ထီးဟု ခေါ်တွင်ခြင်း',
+            title: 'တံငါသည်တို့၏ သဒ္ဓါတရား',
+            body: 'ရေမျောလာသော ဆင်းတုတော်ကို မပျက်မစီး အံ့သြဖွယ်တွေ့ရှိခဲ့ရသည့် နေရာ၌ စေတီတော်နှင့် ကျောင်းဆောင်တော် တည်ထားခဲ့ရာမှ ထားဝယ်ဒေသ၏ အထွတ်အမြတ် ရှင်ကိုးရှင်အနက် ထင်ရှားသောဘုရား ဖြစ်လာခဲ့သည်။'
+          }
+        ],
+        routeSteps: [
+          'ထားဝယ်မြို့မှ မြိတ်-ထားဝယ် ပြည်ထောင်စုလမ်းမကြီးအတိုင်း တောင်ဘက်သို့ ၆ မိုင်ခန့် မောင်းနှင်ပါ။',
+          'ရှင်မုတ္ထီးလမ်းခွဲ ဆိုင်းဘုတ်အတိုင်း ဝင်ရောက်ပါက ဘုရားဝင်းကြီးသို့ တိုက်ရိုက်ရောက်ရှိပါမည်။'
+        ],
+        photos: [
+          {
+            url: makePagodaArt('ရှင်မုတ္ထီးဘုရား', 'ထားဝယ်မြို့တောင်ဘက် ၆ မိုင်', ['#3A0D18', '#7C2335', '#E5C170'], 'town'),
+            caption: 'ရှင်မုတ္ထီး ဘုရားကြီး၏ ကြည်ညိုဖွယ်ရာ အတွင်း/အပြင် မြင်ကွင်း'
+          }
+        ]
+      },
+      {
+        id: 'shin-dat-weh',
+        order: 2,
+        isShinKoShin: true,
+        category: 'coastal',
+        categoryLabel: 'လောင်းလုံး/ကမ်းခြေ',
+        name: 'ရှင်ဓာတ်ဝဲ',
+        subtitle: 'ရှင်ကိုးရှင် (၂) - မောင်းမကန်အနီး သမိုင်းဝင်စေတီ',
+        location: 'မောင်းမကန်ကျေးရွာအနီး၊ လောင်းလုံးမြို့နယ်',
+        distance: '၁၀ မိုင်ခန့်',
+        travelTime: '၂၅ - ၃၀ မိနစ်',
+        openingHours: 'နံနက် ၅:၀၀ မှ ည ၇:၃၀ အထိ',
+        festivalDate: 'တပို့တွဲလပြည့် / တန်ခူးလ',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shin+Dat+Weh+Pagoda+Dawei',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=ရှင်ဓာတ်ဝဲဘုရား+ထားဝယ်',
+        useExternalVideoOnly: true,
+        highlights: [
+          'မောင်းမကန်ကမ်းခြေသွား လမ်းခရီးပေါ်တွင် တည်ရှိ',
+          'ဓာတ်တော်များ ကွန့်မြူးဝဲပျံတော်မူခဲ့ရာ နေရာဟု ယုံကြည်',
+          'သာယာအေးချမ်းသော တောင်ခြေနှင့် ဥယျာဉ်ဝန်း'
+        ],
+        historyQuote: '“ဓာတ်တော်မွေတော်များ ကောင်းကင်ယံတွင် ဝဲပျံတော်မူခဲ့သည့် အထိမ်းအမှတ် သမိုင်းဝင် ဘုရား”',
+        historyChapters: [
+          {
+            era: 'ဓာတ်တော်ကိန်းဝပ်ခြင်း',
+            title: '“ဓာတ်ဝဲ” ဘွဲ့တော် ရရှိပုံ',
+            body: 'မြတ်စွာဘုရားရှင်၏ ဓာတ်တော်မွေတော်များကို ပင့်ဆောင်လာစဉ် ဤအရပ်၌ ကောင်းကင်ယံသို့ ပျံတက်ဝဲပျံကာ တန်ခိုးပြာဋိဟာ ပြသတော်မူခဲ့သဖြင့် “ရှင်ဓာတ်ဝဲ” ဟု ခေါ်တွင်ခဲ့ကြောင်း ဒေသသမိုင်းအရ သိရသည်။'
+          },
+          {
+            era: 'ဘုရားဖူးခရီးစဉ် အချက်အချာ',
+            title: 'မောင်းမကန်ခရီးနှင့် တွဲဖက်ဖူးမြော်မှု',
+            body: 'ထားဝယ်မြို့မှ မောင်းမကန်ကမ်းခြေသို့ သွားရောက်သူတိုင်း ဝင်ရောက်ဖူးမြော်ကြလေ့ရှိပြီး အေးချမ်းငြိမ်သက်သော ပတ်ဝန်းကျင်ကြောင့် စိတ်အေးချမ်းသာစွာ ဝတ်ပြုနိုင်သည်။'
+          }
+        ],
+        routeSteps: [
+          'ထားဝယ်မြို့မှ ကမြောကင်းတံတားကို ဖြတ်ကျော်၍ မောင်းမကန်ကမ်းခြေလမ်းအတိုင်း အနောက်ဘက်သို့ မောင်းနှင်ပါ။',
+          'မောင်းမကန်ရွာမရောက်မီ ရှင်ဓာတ်ဝဲဘုရားလမ်းခွဲသို့ ချိုးဝင်ပါ။'
+        ],
+        photos: [
+          {
+            url: makePagodaArt('ရှင်ဓာတ်ဝဲဘုရား', 'မောင်းမကန်လမ်း - လောင်းလုံးမြို့နယ်', ['#122B42', '#2E5B7D', '#E5C170'], 'sea'),
+            caption: 'ရှင်ဓာတ်ဝဲ စေတီတော်နှင့် အေးချမ်းသာယာသော ပတ်ဝန်းကျင်'
+          }
+        ]
+      },
+      {
+        id: 'shin-maw',
+        order: 3,
+        isShinKoShin: true,
+        category: 'coastal',
+        categoryLabel: 'လောင်းလုံး/ကမ်းခြေ',
+        name: 'ရှင်မော်',
+        subtitle: 'ရှင်ကိုးရှင် (၃) - ပင်လယ်အငူထိပ်မှ သမိုင်းဝင်စေတီ',
+        location: 'ရှင်မော်အငူ၊ လောင်းလုံးမြို့နယ်တောင်ဘက်အစွန်',
+        distance: '၃၅ - ၄၀ မိုင်ခန့်',
+        travelTime: '၁ နာရီခွဲ မှ ၂ နာရီ',
+        openingHours: 'နံနက် ၅:၀၀ မှ ညနေ ၆:၃၀ အထိ',
+        festivalDate: 'တပို့တွဲလ / တပေါင်းလ',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shin+Maw+Pagoda+Launglon+Dawei',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=ရှင်မော်ဘုရား+ထားဝယ်',
+        useExternalVideoOnly: true,
+        highlights: [
+          'ထားဝယ်ကျွန်းဆွယ်၏ တောင်ဘက်အစွန်ဆုံး ပင်လယ်အငူထိပ်တွင် တည်ရှိ',
+          'ဘုရားရင်ပြင်မှ အန္ဒမန်ပင်လယ်ပြင်ကျယ်ကြီးကို ၃၆၀ ဒီဂရီ မြင်နိုင်',
+          'ရှေးသင်္ဘောသားများနှင့် ရေလုပ်သားများ အလွန်ကိုးကွယ်'
+        ],
+        historyQuote: '“ပင်လယ်လှိုင်းသံများနှင့်အတူ ကျွန်းဆွယ်အငူထိပ်တွင် ခံ့ညားထည်ဝါစွာ တည်ရှိနေသော ရေပြင်စောင့်ရှောက်စေတီ”',
+        historyChapters: [
+          {
+            era: 'ကျွန်းဆွယ်အငူ သမိုင်း',
+            title: 'ပင်လယ်ပြင်၏ လမ်းပြမီးရှူးတန်ဆောင်',
+            body: 'လောင်းလုံးကျွန်းဆွယ်၏ တောင်ဘက်အစွန်ဆုံး ကုန်းမြေအငူထက်တွင် တည်ရှိပြီး ရှေးခေတ်မှစ၍ ပင်လယ်ခရီးသွားလာကြသူများ အန္တရာယ်ကင်းရန် ဆုတောင်းပူဇော်ရာ အထွတ်အမြတ်နေရာ ဖြစ်ခဲ့သည်။'
+          },
+          {
+            era: 'သဘာဝရှုခင်း အလှ',
+            title: 'ပင်လယ်နှင့် တောင်တန်း ဆုံစည်းရာ',
+            body: 'ကျောက်ဆောင်ထူထပ်သော ပင်လယ်ကမ်းခြေအထက်တွင် တည်ထားသောကြောင့် နေထွက်ချိန်နှင့် နေဝင်ချိန် ရှုခင်းများမှာ အလွန်လှပဆန်းကြယ်လှသည်။'
+          }
+        ],
+        routeSteps: [
+          'ထားဝယ်မှ ကမြောကင်းတံတားဖြတ်၍ လောင်းလုံးမြို့သို့ သွားပါ။',
+          'လောင်းလုံးမြို့မှတစ်ဆင့် တောင်ဘက် ကျွန်းဆွယ်ကမ်းရိုးတန်းလမ်းအတိုင်း ရှင်မော်အငူထိပ်အထိ ဆက်လက်မောင်းနှင်ပါ။'
+        ],
+        photos: [
+          {
+            url: makePagodaArt('ရှင်မော်စေတီတော်', 'ပင်လယ်အငူထိပ် - လောင်းလုံးမြို့နယ်', ['#0B3954', '#087E8B', '#F6DF9F'], 'sea'),
+            caption: 'ပင်လယ်အငူထိပ်တွင် တည်ရှိသော ရှင်မော်စေတီတော်မြတ်'
+          }
+        ]
+      },
+      {
+        id: 'shin-za-lun',
+        order: 4,
+        isShinKoShin: true,
+        category: 'other',
+        categoryLabel: 'သရက်ချောင်း/အခြား',
+        name: 'ရှင်ဇလွန်',
+        subtitle: 'ရှင်ကိုးရှင် (၄) - သရက်ချောင်းမြို့နယ်',
+        location: 'ရှင်ဇလွန်ကျေးရွာ၊ သရက်ချောင်းမြို့နယ်',
+        distance: '၂၀ မိုင်ခန့်',
+        travelTime: '၄၅ - ၅၅ မိနစ်',
+        openingHours: 'နံနက် ၅:၀၀ မှ ညနေ ၇:၀၀ အထိ',
+        festivalDate: 'တပို့တွဲလ / တပေါင်းလ',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shin+Za+Lun+Pagoda+Thayetchaung',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=ရှင်ဇလွန်ဘုရား+ထားဝယ်',
+        useExternalVideoOnly: true,
+        highlights: [
+          'ထားဝယ်-မြိတ် လမ်းမကြီးအနီး သရက်ချောင်းမြို့နယ်တွင် တည်ရှိ',
+          'ရှေးဟောင်းသမိုင်းဝင် ရှင်ကိုးရှင်စေတီတစ်ဆူ',
+          'အေးချမ်းသော ဥယျာဉ်ခြံမြေများ ဝန်းရံလျက်ရှိ'
+        ],
+        historyQuote: '“သရက်ချောင်းဒေသ၏ သဒ္ဓါတရား အရင်းတည်ရာ ရှေးဟောင်းဘုရားတစ်ဆူ”',
+        historyChapters: [
+          {
+            era: 'သမိုင်းဝင် ဒေသကိုးကွယ်မှု',
+            title: 'ရှင်ဇလွန် ဘွဲ့တော်နှင့် စေတီတော်',
+            body: 'သရက်ချောင်းမြို့နယ်အတွင်း တည်ရှိသော ရှေးကျသည့် ရှင်ကိုးရှင်ဘုရားတစ်ဆူဖြစ်ပြီး ဒေသခံပြည်သူတို့၏ နှစ်ပေါင်းရာချီ ထိန်းသိမ်းစောင့်ရှောက်မှုဖြင့် တည်တံ့နေပါသည်။'
+          }
+        ],
+        routeSteps: [
+          'ထားဝယ်မြို့မှ ထားဝယ်-မြိတ် ပြည်ထောင်စုလမ်းအတိုင်း တောင်ဘက်သို့ သရက်ချောင်းမြို့နယ်ဘက်သို့ မောင်းနှင်ပါ။',
+          'သရက်ချောင်းမြို့အနီး ရှင်ဇလွန်လမ်းခွဲမှ ဝင်ရောက်ဖူးမြော်နိုင်ပါသည်။'
+        ],
+        photos: [
+          {
+            url: makePagodaArt('ရှင်ဇလွန်ဘုရား', 'သရက်ချောင်းမြို့နယ်', ['#1F3B31', '#3E6B59', '#E5C170'], 'hill'),
+            caption: 'သရက်ချောင်းမြို့နယ်ရှိ သမိုင်းဝင် ရှင်ဇလွန်စေတီတော်'
+          }
+        ]
+      },
+      {
+        id: 'shin-taung-pon',
+        order: 5,
+        isShinKoShin: true,
+        category: 'coastal',
+        categoryLabel: 'လောင်းလုံး/ကမ်းခြေ',
+        name: 'ရှင်တောင့်ပုံ',
+        subtitle: 'ရှင်ကိုးရှင် (၅) - တောင်ကုန်းထက်မှ စေတီတော်',
+        location: 'ရှင်တောင့်ပုံတောင်၊ လောင်းလုံးမြို့နယ်',
+        distance: '၁၆ မိုင်ခန့်',
+        travelTime: '၄၀ - ၅၀ မိနစ်',
+        openingHours: 'နံနက် ၅:၀၀ မှ ညနေ ၆:၃၀ အထိ',
+        festivalDate: 'တန်ဆောင်မုန်း / တပေါင်းလ',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shin+Taung+Pon+Pagoda+Dawei',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=ရှင်တောင့်ပုံဘုရား+ထားဝယ်',
+        useExternalVideoOnly: true,
+        highlights: [
+          'တောင်ထိပ်မှ စိမ်းစိုသော လယ်ကွင်းနှင့် တောင်တန်းရှုခင်းများ မြင်နိုင်',
+          'ထားဝယ်ရှင်ကိုးရှင်တွင် ဖူးမြော်သူများပြားသော စေတီတော်',
+          'လေကောင်းလေသန့်နှင့် အေးချမ်းသော တရားထိုင်ရာနေရာ'
+        ],
+        historyQuote: '“တောင်ထိပ်မြင့်မှနေ၍ ထားဝယ်မြေပြင်ကို အေးချမ်းစွာ စောင့်ရှောက်တော်မူသည့် စေတီတော်”',
+        historyChapters: [
+          {
+            era: 'တောင်ထိပ်စေတီ သမိုင်း',
+            title: 'ရှင်တောင့်ပုံ ဘုရားတည်ထားမှု',
+            body: 'မြင့်မားသော တောင်ကုန်းထက်တွင် တည်ထားကိုးကွယ်ထားသဖြင့် အနီးပတ်ဝန်းကျင် ကျေးရွာများမှ အဝေးကပင် ရွှေရောင်တဝင်းဝင်း ဖူးမြော်နိုင်သည်။'
+          }
+        ],
+        routeSteps: [
+          'ထားဝယ်မှ ကမြောကင်းတံတားဖြတ်၍ လောင်းလုံးဘက်သို့ သွားရာလမ်းမှ ရှင်တောင့်ပုံလမ်းခွဲသို့ ဝင်ရောက်ပါ။',
+          'တောင်ခြေမှတစ်ဆင့် စောင်းတန်းလှေကားဖြင့် တက်ရောက်ဖူးမြော်နိုင်ပါသည်။'
+        ],
+        photos: [
+          {
+            url: makePagodaArt('ရှင်တောင့်ပုံဘုရား', 'လောင်းလုံးမြို့နယ်', ['#2E1C1A', '#6B4226', '#E5C170'], 'hill'),
+            caption: 'တောင်ကုန်းထက်မှ ရှင်တောင့်ပုံစေတီတော်မြတ်'
+          }
+        ]
+      },
+      {
+        id: 'shin-oh-o',
+        order: 6,
+        isShinKoShin: true,
+        category: 'coastal',
+        categoryLabel: 'လောင်းလုံး/ကမ်းခြေ',
+        name: 'ရှင်ဥဩ',
+        subtitle: 'ရှင်ကိုးရှင် (၆) - လောင်းလုံးမြို့နယ်',
+        location: 'လောင်းလုံးမြို့နယ်၊ ထားဝယ်ခရိုင်',
+        distance: '၁၄ မိုင်ခန့်',
+        travelTime: '၃၅ - ၄၅ မိနစ်',
+        openingHours: 'နံနက် ၅:၀၀ မှ ညနေ ၆:၃၀ အထိ',
+        festivalDate: 'တပို့တွဲလ / တပေါင်းလ',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shin+Oh+O+Pagoda+Launglon+Dawei',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=ရှင်ဥဩဘုရား+ထားဝယ်',
+        useExternalVideoOnly: true,
+        highlights: [
+          'သမိုင်းဝင် ရှင်ကိုးရှင်ဘုရား (၉) ဆူအနက် တစ်ဆူအပါအဝင်',
+          'အေးချမ်းတိတ်ဆိတ်သော ကျေးလက်ပတ်ဝန်းကျင်',
+          'ဥဩငှက်သံများနှင့်အတူ စိတ်အေးချမ်းစွာ ဖူးမြော်နိုင်'
+        ],
+        historyQuote: '“ရှေးဟောင်းသမိုင်းနှင့် ကျေးလက်သဘာဝ အလှတို့ ပေါင်းစပ်ရာ ရှင်ဥဩ”',
+        historyChapters: [
+          {
+            era: 'ရှေးဟောင်းဒဏ္ဍာရီနှင့် သမိုင်း',
+            title: '“ရှင်ဥဩ” အမည်တွင်ပုံ',
+            body: 'လောင်းလုံးဒေသရှိ ရှေးဟောင်းစေတီတော်တစ်ဆူဖြစ်ပြီး ထားဝယ်ဒေသခံတို့သည် ရှင်ကိုးရှင်စုံအောင် ဖူးမြော်ရာတွင် မဖြစ်မနေ ဝင်ရောက်ကြသည်။'
+          }
+        ],
+        routeSteps: [
+          'ထားဝယ်မြို့မှ ကမြောကင်းတံတားဖြတ်၍ လောင်းလုံးမြို့နယ်ဘက်သို့ သွားပါ။',
+          'လမ်းညွှန်ဆိုင်းဘုတ်များအတိုင်း ရှင်ဥဩကျေးရွာသို့ ဝင်ရောက်ပါ။'
+        ],
+        photos: [
+          {
+            url: makePagodaArt('ရှင်ဥဩဘုရား', 'လောင်းလုံးမြို့နယ်', ['#1D2E42', '#3F5D7D', '#E5C170'], 'hill'),
+            caption: 'လောင်းလုံးမြို့နယ်ရှိ သမိုင်းဝင် ရှင်ဥဩဘုရား'
+          }
+        ]
+      },
+      {
+        id: 'shin-san-taw',
+        order: 7,
+        isShinKoShin: true,
+        category: 'other',
+        categoryLabel: 'သရက်ချောင်း/အခြား',
+        name: 'ရှင်ဆံတော်',
+        subtitle: 'ရှင်ကိုးရှင် (၇) - သရက်ချောင်း / ကလုံးထာဘက်',
+        location: 'သရက်ချောင်းမြို့နယ် (ကလုံးထာ/တောတောင်ဒေသ)',
+        distance: '၂၈ မိုင်ခန့်',
+        travelTime: '၁ နာရီ မှ ၁ နာရီ ၁၅ မိနစ်',
+        openingHours: 'နံနက် ၅:၃၀ မှ ညနေ ၆:၀၀ အထိ',
+        festivalDate: 'တပေါင်းလပြည့်',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shin+San+Taw+Pagoda+Dawei',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=ရှင်ဆံတော်ဘုရား+ထားဝယ်',
+        useExternalVideoOnly: true,
+        highlights: [
+          'ဆံတော်ဓာတ် ကိန်းဝပ်တော်မူရာ ဟု ယုံကြည်ကိုးကွယ်',
+          'စိမ်းလန်းစိုပြေသော တောတောင်သဘာဝရှုခင်း',
+          'ရှင်ကိုးရှင်ဘုရားဖူးခရီးစဉ်၏ ထူးခြားသော မှတ်တိုင်'
+        ],
+        historyQuote: '“မြတ်စွာဘုရားရှင်၏ ဆံတော်ဓာတ် ကိန်းဝပ်ရာအဖြစ် ကြည်ညိုပူဇော်ကြသည့် စေတီတော်”',
+        historyChapters: [
+          {
+            era: 'ဆံတော်ဓာတ် သမိုင်း',
+            title: 'သဒ္ဓါတရားဖြင့် တည်ထားကိုးကွယ်ခြင်း',
+            body: 'ဆံတော်ဓာတ်မြတ် ကိန်းဝပ်တော်မူသည်ဟူသော ယုံကြည်မှုဖြင့် ရှေးဘိုးဘွားများလက်ထက်ကတည်းက တည်ထားကိုးကွယ်ခဲ့ကြသည်။'
+          }
+        ],
+        routeSteps: [
+          'ထားဝယ်မှ သရက်ချောင်းဘက်သို့ သွားရောက်ပြီး ဒေသတွင်းလမ်းညွှန်အတိုင်း တောတောင်လမ်းဖြင့် ဆက်လက်သွားရောက်နိုင်ပါသည်။'
+        ],
+        photos: [
+          {
+            url: makePagodaArt('ရှင်ဆံတော်ဘုရား', 'သရက်ချောင်း / ကလုံးထာဒေသ', ['#162E24', '#2F5C48', '#E5C170'], 'hill'),
+            caption: 'တောတောင်သဘာဝအလှကြားမှ ရှင်ဆံတော်ဘုရား'
+          }
+        ]
+      },
+      {
+        id: 'shin-tauk-htein',
+        order: 8,
+        isShinKoShin: true,
+        category: 'other',
+        categoryLabel: 'သရက်ချောင်း/အခြား',
+        name: 'ရှင်တောက်ထိန်',
+        subtitle: 'ရှင်ကိုးရှင် (၈) - ထားဝယ်မြောက်ဘက် / ရေဖြူအနီး',
+        location: 'ထားဝယ် / ရေဖြူမြို့နယ်နယ်စပ်ဒေသ',
+        distance: '၁၂ - ၁၈ မိုင်ခန့်',
+        travelTime: '၃၀ - ၄၅ မိနစ်',
+        openingHours: 'နံနက် ၅:၀၀ မှ ညနေ ၇:၀၀ အထိ',
+        festivalDate: 'တပို့တွဲလ / တပေါင်းလ',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shin+Tauk+Htein+Pagoda+Dawei',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=ရှင်တောက်ထိန်ဘုရား+ထားဝယ်',
+        useExternalVideoOnly: true,
+        highlights: [
+          'ရောင်ခြည်တော်များ တောက်ပထိန်လင်းခဲ့ရာ နေရာဟု ယုံကြည်',
+          'ထားဝယ်မြောက်ဘက် လမ်းကြောင်းပေါ်တွင် တည်ရှိ',
+          'ဘုရားဖူးများ အလွယ်တကူ ဝင်ရောက်ဖူးမြော်နိုင်'
+        ],
+        historyQuote: '“တောက်ပထိန်လင်းသော ရောင်ခြည်တော်များကြောင့် ‘ရှင်တောက်ထိန်’ ဟု ဘွဲ့တော်တွင်ခဲ့သည်”',
+        historyChapters: [
+          {
+            era: 'ရောင်ခြည်တော် သမိုင်း',
+            title: '“တောက်ထိန်” ဘွဲ့တော် ဖြစ်တည်ပုံ',
+            body: 'ညအခါများတွင် စေတီတော်အနီးမှ ရောင်ခြည်တော်များ တောက်ပထိန်လင်းသည်ကို ဖူးမြော်ခဲ့ကြရသဖြင့် “ရှင်တောက်ထိန်” ဟု ခေါ်တွင်ခဲ့ကြသည်။'
+          }
+        ],
+        routeSteps: [
+          'ထားဝယ်မြို့မှ မြောက်ဘက် ရေဖြူမြို့နယ်သွား ကားလမ်းအတိုင်း မောင်းနှင်၍ ရှင်တောက်ထိန်လမ်းခွဲမှ ဝင်ရောက်နိုင်ပါသည်။'
+        ],
+        photos: [
+          {
+            url: makePagodaArt('ရှင်တောက်ထိန်ဘုရား', 'ထားဝယ် / ရေဖြူဒေသ', ['#3B1218', '#7C2D12', '#F6DF9F'], 'town'),
+            caption: 'ရှင်တောက်ထိန်ဘုရား၏ တောက်ပထည်ဝါသော အလှ'
+          }
+        ]
+      },
+      {
+        id: 'shin-pin-kha-yu',
+        order: 9,
+        isShinKoShin: true,
+        category: 'other',
+        categoryLabel: 'သရက်ချောင်း/အခြား',
+        name: 'ရှင်ပင်ခရု',
+        subtitle: 'ရှင်ကိုးရှင် (၉) - ထားဝယ်မြစ်ကမ်းအနီး သမိုင်းဝင်ဘုရား',
+        location: 'ထားဝယ်ခရိုင် (ရေဖြူ/သရက်ချောင်း ဆက်စပ်ဒေသ)',
+        distance: '၁၅ - ၂၂ မိုင်ခန့်',
+        travelTime: '၄၀ - ၅၀ မိနစ်',
+        openingHours: 'နံနက် ၅:၀၀ မှ ညနေ ၆:၃၀ အထိ',
+        festivalDate: 'တန်ခူးလ / တပေါင်းလ',
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shin+Pin+Kha+Yu+Pagoda+Dawei',
+        youtubeSearchUrl: 'https://www.youtube.com/results?search_query=ရှင်ပင်ခရုဘုရား+ထားဝယ်',
+        useExternalVideoOnly: true,
+        highlights: [
+          'ရှင်ကိုးရှင် (၉) ဆူကို ပြည့်စုံစေသော သမိုင်းဝင်ဘုရား',
+          'ထားဝယ်ဒေသခံတို့ ဘုရားဖူးရာတွင် မဖြစ်မနေ သွားရောက်ကြ',
+          'အေးချမ်းသော ကျေးရွာဝန်းကျင်နှင့် ရှေးဟောင်းသာသနာ့နယ်မြေ'
+        ],
+        historyQuote: '“ရှင်ကိုးရှင် ဘုရားဖူးခရီးစဉ်ကို ပြည့်စုံစေသည့် နောက်ဆုံး အထွတ်အမြတ် မှတ်တိုင်”',
+        historyChapters: [
+          {
+            era: 'ရှင်ကိုးရှင် ကိုးကွယ်မှု အစဉ်အလာ',
+            title: 'ခရုသင်းသံနှင့်အတူ သမိုင်းဝင်ဘုရား',
+            body: 'ထားဝယ်ဒေသ၏ ရှေးဟောင်း ရှင်ကိုးရှင်ဘုရား (၉) ဆူစာရင်းဝင်ဖြစ်ပြီး နှစ်စဉ် ဘုရားဖူးများ စုံလင်စွာ လာရောက်ဖူးမြော်ကြသည်။'
+          }
+        ],
+        routeSteps: [
+          'ထားဝယ်မြို့မှ ဒေသတွင်းလမ်းညွှန်အတိုင်း ရေဖြူ/သရက်ချောင်း ဆက်စပ်ဒေသရှိ ရှင်ပင်ခရုကျေးရွာသို့ သွားရောက်ဖူးမြော်နိုင်ပါသည်။'
+        ],
+        photos: [
+          {
+            url: makePagodaArt('ရှင်ပင်ခရုဘုရား', 'ထားဝယ်ခရိုင် ရှင်ကိုးရှင် (၉)', ['#2A123D', '#622785', '#E5C170'], 'sea'),
+            caption: 'ရှင်ကိုးရှင် (၉) ဆူဝင် ရှင်ပင်ခရုဘုရား'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 3. APP STATE, STORAGE HELPERS & ROUTER
+    // =========================================================
+    let pagodas = loadPagodas();
+    let currentTab = 'home';
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let selectedPagodaId = null;
+    let detailTab = 'history'; // history | route | photos
+    let galleryFilter = 'all';
+    let isAdminUnlocked = false;
+    let editingPagodaId = null;
+    let draftPhotos = []; // Working copy of photos in Admin Edit/Add Form
+
+    let lightboxItems = [];
+    let lightboxIndex = 0;
+    let isZoomed = false;
+
+    function loadPagodas() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_PAGODAS));
+    }
+
+    function savePagodas() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(pagodas));
+        return true;
+      } catch (e) {
+        showToast('သိမ်းဆည်းရန် နေရာမလုံလောက်ပါ။ ဓာတ်ပုံအရေအတွက် လျှော့ချပါ သို့မဟုတ် JSON Backup ထုတ်ယူထားပါ။');
+        return false;
+      }
+    }
+
+    function getStorageUsageText() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || JSON.stringify(pagodas);
+        const bytes = new Blob([raw]).size;
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      } catch (e) {
+        return '-';
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    function switchTab(tab, pagodaId = null) {
+      currentTab = tab;
+      if (pagodaId) {
+        selectedPagodaId = pagodaId;
+        detailTab = 'history';
+      }
+      updateNavHighlight();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavHighlight() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const t = btn.getAttribute('data-tab');
+        const active = (t === currentTab) || (currentTab === 'detail' && t === 'home');
+        if (active) {
+          btn.className = 'nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-[20px] gold-btn shadow-md transition';
+        } else {
+          btn.className = 'nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-[20px] text-secondary-adaptive hover:bg-surface-2 transition';
+        }
+      });
+    }
+
+    function render() {
+      const container = document.getElementById('mainContent');
+      container.classList.remove('fade-in');
+      void container.offsetWidth;
+      container.classList.add('fade-in');
+
+      if (currentTab === 'home') container.innerHTML = renderHome();
+      else if (currentTab === 'shinkoshin') container.innerHTML = renderShinKoShinPassport();
+      else if (currentTab === 'gallery') container.innerHTML = renderAllGallery();
+      else if (currentTab === 'detail') container.innerHTML = renderDetail();
+      else if (currentTab === 'admin') container.innerHTML = renderAdmin();
+    }
+
+    // =========================================================
+    // 4. HOME — ASYMMETRIC BENTO + EDITORIAL SPLIT
+    // =========================================================
+    function renderHome() {
+      const filtered = pagodas.filter(p => {
+        const matchCat = activeCategory === 'all' || p.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchQ = !q ||
+          p.name.toLowerCase().includes(q) ||
+          (p.subtitle || '').toLowerCase().includes(q) ||
+          (p.location || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const lead = pagodas[0] || DEFAULT_PAGODAS[0];
+      const shinList = pagodas.filter(p => p.isShinKoShin);
+      const visitedCount = shinList.filter(p => visitedSet.has(p.id)).length;
+      const pct = shinList.length ? Math.round((visitedCount / shinList.length) * 100) : 0;
+
+      return `
+        <!-- Asymmetric Bento Hero Split -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 mb-5">
+          <!-- Left: Editorial Spotlight Card -->
+          <div class="lg:col-span-7 hero-surface rounded-[28px] p-5 sm:p-6 text-white relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute -right-12 -bottom-12 w-52 h-52 rounded-full bg-[#E5C170]/15 blur-2xl pointer-events-none"></div>
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white/10 border border-[#E5C170]/40 text-[#F6DF9F] px-3 py-1 rounded-full mb-3">
+                <i class="fa-solid fa-crown text-[10px]"></i> တနင်္သာရီတိုင်း၊ ထားဝယ်ခရိုင်
+              </span>
+              <h2 class="text-xl sm:text-2xl font-bold leading-snug mb-2">
+                ရွှေတောင်စားနှင့် <span class="text-[#F6DF9F]">ရှင်ကိုးရှင်</span> ဘုရားဖူးလမ်းညွှန်
+              </h2>
+              <p class="guide-text text-white/85 mb-4">
+                သမိုင်းကြောင်း၊ ဖွင့်ချိန်၊ ပွဲတော်ရက်၊ ထားဝယ်မြို့မှ လမ်းညွှန်၊ Offline ဓာတ်ပုံနှင့် YouTube ဗီဒီယိုများကို တစ်နေရာတည်းတွင် ကြည့်ရှုနိုင်ပါသည်။
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="switchTab('detail', '${lead.id}')" class="px-4 py-2.5 rounded-2xl gold-btn font-bold text-xs sm:text-sm shadow flex items-center gap-2">
+                <i class="fa-solid fa-gopuram"></i> ${lead.name}
+              </button>
+              <button onclick="switchTab('shinkoshin')" class="px-4 py-2.5 rounded-2xl bg-white/12 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-semibold transition">
+                ခရီးစဉ် မှတ်တမ်း
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Stacked 2-Tile Bento KPIs -->
+          <div class="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-3.5">
+            <div onclick="switchTab('shinkoshin')" class="surface-card surface-card-hover rounded-[26px] p-4 cursor-pointer flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-accent-adaptive">ရှင်ကိုးရှင် မှတ်တမ်း</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-surface-2 text-accent-adaptive">${visitedCount}/${shinList.length}</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-2 overflow-hidden mb-2">
+                <div class="h-full gold-btn rounded-full transition-all duration-500" style="width:${pct}%"></div>
+              </div>
+              <p class="guide-text-sm text-secondary-adaptive">ဖူးမြော်ပြီး ${pct}% • နှိပ်၍ မှတ်သားပါ</p>
+            </div>
+
+            <div onclick="switchTab('gallery')" class="surface-card surface-card-hover rounded-[26px] p-4 cursor-pointer flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold text-accent-adaptive mb-0.5">စုစုပေါင်း ဘုရား ${pagodas.length} ဆူ</p>
+                <p class="guide-text-sm text-secondary-adaptive">ဓာတ်ပုံများ & Zoom Lightbox</p>
+              </div>
+              <div class="w-11 h-11 rounded-2xl gold-btn flex items-center justify-center text-base shadow">
+                <i class="fa-solid fa-images"></i>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Search & Category Chips -->
+        <section class="mb-5 space-y-3">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-accent-adaptive text-sm"></i>
+            <input
+              type="text"
+              value="${escapeAttr(searchQuery)}"
+              oninput="searchQuery = this.value; render();"
+              placeholder="ဘုရားအမည် သို့မဟုတ် တည်နေရာ ရှာဖွေပါ..."
+              class="input-adaptive w-full pl-11 pr-4 py-2.5 rounded-2xl text-sm"
+            />
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${[
+              { id: 'all', label: 'အားလုံး (' + pagodas.length + ')' },
+              { id: 'town', label: 'ထားဝယ်မြို့တွင်း/အနီး' },
+              { id: 'coastal', label: 'လောင်းလုံး/ကမ်းခြေ' },
+              { id: 'other', label: 'သရက်ချောင်း/အခြား' }
+            ].map(cat => `
+              <button onclick="activeCategory='${cat.id}'; render();" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
+                activeCategory === cat.id
+                  ? 'gold-btn border-transparent shadow'
+                  : 'surface-card text-secondary-adaptive hover:text-accent-adaptive'
+              }">
+                ${cat.label}
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Editorial Bento Grid (First card spans 2 cols on desktop) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${filtered.length === 0 ? `
+            <div class="col-span-full text-center py-12 surface-card rounded-3xl">
+              <i class="fa-solid fa-magnifying-glass text-3xl text-accent-adaptive mb-2"></i>
+              <p class="guide-text text-secondary-adaptive">ရှာဖွေထားသော ဘုရားအမည် မတွေ့ရှိပါ။</p>
+            </div>
+          ` : filtered.map((p, idx) => renderBentoPagodaCard(p, idx === 0 && activeCategory === 'all' && !searchQuery)).join('')}
+        </section>
+      `;
+    }
+
+    function renderBentoPagodaCard(p, isLead) {
+      const thumb = (p.photos && p.photos[0]) ? p.photos[0].url : makePagodaArt(p.name, p.location);
+      const done = visitedSet.has(p.id);
+      return `
+        <article onclick="switchTab('detail', '${p.id}')" class="surface-card surface-card-hover rounded-3xl overflow-hidden cursor-pointer group flex flex-col ${isLead ? 'sm:col-span-2 sm:flex-row' : ''}">
+          <div class="relative ${isLead ? 'sm:w-1/2 aspect-[16/10] sm:aspect-auto' : 'aspect-[16/10]'} overflow-hidden bg-surface-2">
+            <img src="${thumb}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+              ${p.isShinKoShin
+                ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-black/75 text-[#F6DF9F] border border-[#E5C170]/40">ရှင်ကိုးရှင် (${p.order})</span>`
+                : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold gold-btn">ဗဟိုစေတီ</span>`}
+              ${done ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white"><i class="fa-solid fa-check mr-0.5"></i>ဖူးပြီး</span>` : ''}
+            </div>
+            <span class="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-black/70 text-white">
+              <i class="fa-solid fa-route text-[#E5C170] mr-1"></i>${p.distance || '-'}
+            </span>
+          </div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="guide-title font-bold text-accent-adaptive mb-1">${p.name}</h3>
+              <p class="guide-text-sm text-muted-adaptive mb-2 line-clamp-1">${p.subtitle || ''}</p>
+              <p class="guide-text-sm text-secondary-adaptive flex items-start gap-1.5 mb-2">
+                <i class="fa-solid fa-location-dot text-[#C9932B] mt-1"></i>
+                <span class="line-clamp-2">${p.location}</span>
+              </p>
+              ${isLead ? `<p class="guide-text-sm text-secondary-adaptive line-clamp-2 mt-2">${p.historyQuote || ''}</p>` : ''}
+            </div>
+            <div class="pt-3 mt-2 border-t border-gold-adaptive/30 flex items-center justify-between text-[11px]">
+              <span class="text-secondary-adaptive"><i class="fa-regular fa-calendar text-[#C9932B] mr-1"></i>${(p.festivalDate || '').split('/')[0]}</span>
+              <span class="font-bold text-accent-adaptive flex items-center gap-1">အသေးစိတ် <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================
+    // 5. SHIN KO SHIN (9) — INTERACTIVE PILGRIMAGE PASSPORT
+    // =========================================================
+    function renderShinKoShinPassport() {
+      const list = pagodas.filter(p => p.isShinKoShin).sort((a, b) => (a.order || 99) - (b.order || 99));
+      const doneCount = list.filter(p => visitedSet.has(p.id)).length;
+      const pct = list.length ? Math.round((doneCount / list.length) * 100) : 0;
+
+      return `
+        <div class="hero-surface rounded-[28px] p-5 text-white mb-5">
+          <div class="flex items-center justify-between gap-3 mb-2">
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-[#F6DF9F]">ထားဝယ် ရှင်ကိုးရှင် ဘုရား (၉) ဆူ</h2>
+              <p class="guide-text-sm text-white/80">ဖူးမြော်ပြီးပါက ဘေးပါ Check ခလုတ်ကို နှိပ်၍ မှတ်တမ်းတင်နိုင်ပါသည်။</p>
+            </div>
+            <span class="px-3 py-1 rounded-full gold-btn text-xs font-bold flex-shrink-0">${doneCount} / ${list.length}</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden mt-3">
+            <div class="h-full gold-btn rounded-full transition-all duration-500" style="width:${pct}%"></div>
+          </div>
+        </div>
+
+        <div class="relative passport-rail space-y-3">
+          ${list.map((p, idx) => {
+            const done = visitedSet.has(p.id);
+            return `
+              <div onclick="switchTab('detail', '${p.id}')" class="surface-card surface-card-hover relative rounded-3xl p-3.5 sm:p-4 cursor-pointer flex items-center gap-3.5">
+                <div class="relative z-10 w-11 h-11 rounded-full ${done ? 'bg-emerald-600 text-white' : 'gold-btn'} flex-shrink-0 flex flex-col items-center justify-center shadow">
+                  <span class="text-[8px] opacity-80">အမှတ်</span>
+                  <span class="text-sm font-bold leading-none">${idx + 1}</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="guide-title font-bold text-accent-adaptive truncate">${p.name}</h3>
+                  <p class="guide-text-sm text-muted-adaptive truncate">${p.location}</p>
+                  <div class="flex flex-wrap gap-2 mt-1.5 text-[11px] text-secondary-adaptive">
+                    <span class="bg-surface-2 px-2 py-0.5 rounded-md"><i class="fa-solid fa-route text-[#C9932B] mr-1"></i>${p.distance}</span>
+                    <span class="bg-surface-2 px-2 py-0.5 rounded-md"><i class="fa-regular fa-clock text-[#C9932B] mr-1"></i>${p.travelTime}</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="toggleVisited('${p.id}', event)"
+                  title="ဖူးမြော်ပြီး မှတ်သားရန်"
+                  class="w-10 h-10 rounded-2xl border flex items-center justify-center flex-shrink-0 transition ${
+                    done
+                      ? 'bg-emerald-600 border-emerald-500 text-white'
+                      : 'bg-surface-2 border-gold-adaptive text-secondary-adaptive hover:text-accent-adaptive'
+                  }"
+                >
+                  <i class="fa-solid fa-check"></i>
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 6. GALLERY — FILTERABLE MASONRY-STYLE GRID
+    // =========================================================
+    function renderAllGallery() {
+      const pool = [];
+      pagodas.forEach(p => {
+        if (galleryFilter !== 'all' && p.category !== galleryFilter) return;
+        (p.photos || []).forEach(ph => {
+          pool.push({ ...ph, pagodaName: p.name, pagodaId: p.id });
+        });
+      });
+      window._currentGalleryPool = pool;
+
+      return `
+        <div class="mb-4">
+          <h2 class="text-lg font-bold text-accent-adaptive mb-1"><i class="fa-solid fa-images text-[#C9932B] mr-1.5"></i>ဓာတ်ပုံမှတ်တမ်းများ</h2>
+          <p class="guide-text-sm text-secondary-adaptive mb-3">ဒေသအလိုက် စစ်ထုတ်ကြည့်နိုင်ပြီး တစ်ပုံချင်း နှိပ်၍ အကြီးချဲ့ (Zoom) ကြည့်ရှုနိုင်ပါသည်။</p>
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${[
+              { id: 'all', label: 'အားလုံး' },
+              { id: 'town', label: 'ထားဝယ်မြို့တွင်း/အနီး' },
+              { id: 'coastal', label: 'လောင်းလုံး/ကမ်းခြေ' },
+              { id: 'other', label: 'သရက်ချောင်း/အခြား' }
+            ].map(f => `
+              <button onclick="galleryFilter='${f.id}'; render();" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
+                galleryFilter === f.id ? 'gold-btn border-transparent' : 'surface-card text-secondary-adaptive'
+              }">${f.label}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="columns-2 sm:columns-3 gap-3 space-y-3">
+          ${pool.map((ph, i) => `
+            <div onclick="openLightbox(window._currentGalleryPool, ${i})" class="break-inside-avoid surface-card surface-card-hover rounded-2xl overflow-hidden cursor-pointer group">
+              <div class="relative overflow-hidden bg-surface-2">
+                <img src="${ph.url}" alt="${ph.caption}" class="w-full h-auto object-cover group-hover:scale-105 transition duration-500" />
+                <div class="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-black/65 text-[#F6DF9F] flex items-center justify-center text-xs">
+                  <i class="fa-solid fa-expand"></i>
+                </div>
+              </div>
+              <div class="p-2.5">
+                <p class="text-xs font-bold text-accent-adaptive truncate">${ph.pagodaName}</p>
+                <p class="guide-text-sm text-muted-adaptive line-clamp-1">${ph.caption || ''}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 7. DETAIL VIEW — SEGMENTED SUB-TABS
+    // =========================================================
+    function renderDetail() {
+      const p = pagodas.find(x => x.id === selectedPagodaId) || pagodas[0];
+      if (!p) return '';
+      window._detailPhotos = (p.photos || []).map(ph => ({ ...ph, pagodaName: p.name }));
+      const done = visitedSet.has(p.id);
+
+      return `
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <button onclick="switchTab('home')" class="inline-flex items-center gap-1.5 text-xs font-bold surface-card px-3.5 py-2 rounded-full">
+            <i class="fa-solid fa-arrow-left"></i> နောက်သို့
+          </button>
+          <button onclick="toggleVisited('${p.id}', event)" class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full border transition ${
+            done ? 'bg-emerald-600 text-white border-emerald-500' : 'surface-card text-accent-adaptive'
+          }">
+            <i class="fa-solid fa-check"></i> ${done ? 'ဖူးမြော်ပြီးပါပြီ' : 'ဖူးမြော်ပြီးမှတ်ရန်'}
+          </button>
+        </div>
+
+        <div class="surface-card rounded-[28px] overflow-hidden mb-4">
+          <div class="relative aspect-[16/9] sm:aspect-[21/9] cursor-pointer" onclick="openLightbox(window._detailPhotos, 0)">
+            <img src="${(p.photos && p.photos[0]) ? p.photos[0].url : makePagodaArt(p.name, p.location)}" alt="${p.name}" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-[10px] font-bold gold-btn px-2.5 py-0.5 rounded-full">${p.isShinKoShin ? 'ရှင်ကိုးရှင် (' + p.order + ')' : 'ဗဟိုစေတီ'}</span>
+                <span class="text-[10px] bg-white/15 px-2.5 py-0.5 rounded-full">${p.categoryLabel}</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-[#F6DF9F]">${p.name}</h2>
+              <p class="guide-text-sm text-white/85">${p.subtitle || ''}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x border-t border-gold-adaptive/30 bg-surface-2 guide-text-sm">
+            <div class="p-3"><span class="text-muted-adaptive block mb-0.5">ဖွင့်ချိန်</span><span class="font-semibold text-accent-adaptive">${p.openingHours || '-'}</span></div>
+            <div class="p-3"><span class="text-muted-adaptive block mb-0.5">ပွဲတော်ရက်</span><span class="font-semibold text-accent-adaptive">${p.festivalDate || '-'}</span></div>
+            <div class="p-3"><span class="text-muted-adaptive block mb-0.5">အကွာအဝေး</span><span class="font-semibold text-accent-adaptive">${p.distance || '-'}</span></div>
+            <div class="p-3"><span class="text-muted-adaptive block mb-0.5">ကြာချိန်</span><span class="font-semibold text-accent-adaptive">${p.travelTime || '-'}</span></div>
+          </div>
+        </div>
+
+        <!-- Segmented Sub-Tabs -->
+        <div class="grid grid-cols-3 gap-1.5 surface-card p-1.5 rounded-2xl mb-4 text-xs font-bold">
+          <button onclick="detailTab='history'; render();" class="py-2 rounded-xl transition ${detailTab === 'history' ? 'gold-btn shadow' : 'text-secondary-adaptive'}">သမိုင်းကြောင်း</button>
+          <button onclick="detailTab='route'; render();" class="py-2 rounded-xl transition ${detailTab === 'route' ? 'gold-btn shadow' : 'text-secondary-adaptive'}">လမ်းကြောင်း & ဗီဒီယို</button>
+          <button onclick="detailTab='photos'; render();" class="py-2 rounded-xl transition ${detailTab === 'photos' ? 'gold-btn shadow' : 'text-secondary-adaptive'}">ဓာတ်ပုံများ (${(p.photos || []).length})</button>
+        </div>
+
+        ${detailTab === 'history' ? `
+          <section class="surface-card rounded-3xl p-4 sm:p-5 space-y-4">
+            ${(p.highlights && p.highlights.length) ? `
+              <div class="flex flex-wrap gap-2">
+                ${p.highlights.map(h => `<span class="guide-text-sm bg-surface-2 border border-gold-adaptive/40 px-3 py-1.5 rounded-xl font-medium"><i class="fa-solid fa-check text-[#C9932B] mr-1"></i>${h}</span>`).join('')}
+              </div>
+            ` : ''}
+            ${p.historyQuote ? `<blockquote class="guide-text border-l-4 border-[#C9932B] bg-surface-2 px-4 py-3 rounded-r-2xl italic text-accent-adaptive">${p.historyQuote}</blockquote>` : ''}
+            <div class="relative history-rail space-y-4">
+              ${(p.historyChapters || []).map((ch, i) => `
+                <div class="relative pl-10">
+                  <div class="absolute left-0 top-1 w-8 h-8 rounded-full gold-btn text-xs font-bold flex items-center justify-center shadow">${i + 1}</div>
+                  <div class="bg-surface-2 rounded-2xl p-3.5 border border-gold-adaptive/25">
+                    <span class="text-[10px] font-bold text-accent-adaptive block mb-0.5">${ch.era || 'သမိုင်းခေတ်'}</span>
+                    <h4 class="guide-title font-bold mb-1">${ch.title}</h4>
+                    <p class="guide-text text-secondary-adaptive">${ch.body}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : detailTab === 'route' ? `
+          <section class="space-y-4">
+            <div class="surface-card rounded-3xl p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 class="guide-title font-bold text-accent-adaptive"><i class="fa-solid fa-map-location-dot text-[#C9932B] mr-1.5"></i>ထားဝယ်မြို့မှ လမ်းကြောင်း</h3>
+                <a href="${p.mapsUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold gold-btn px-3.5 py-1.5 rounded-full flex items-center gap-1.5">
+                  <i class="fa-solid fa-diamond-turn-right"></i> Google Maps
+                </a>
+              </div>
+              <p class="guide-text-sm text-muted-adaptive mb-3">${p.location}</p>
+              <ol class="space-y-2">
+                ${(p.routeSteps || []).map((st, i) => `
+                  <li class="flex items-start gap-2.5 guide-text bg-surface-2 p-3 rounded-2xl">
+                    <span class="w-5 h-5 rounded-full gold-btn text-[11px] font-bold flex items-center justify-center flex-shrink-0 mt-1">${i + 1}</span>
+                    <span class="text-secondary-adaptive">${st}</span>
+                  </li>
+                `).join('')}
+              </ol>
+            </div>
+            <div class="surface-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="guide-title font-bold text-accent-adaptive flex items-center gap-1.5"><i class="fa-brands fa-youtube text-red-500"></i> YouTube ဗီဒီယိုမှတ်တမ်း</h3>
+                <p class="guide-text-sm text-secondary-adaptive mt-0.5">${p.name} - ဗီဒီယိုမှတ်တမ်းနှင့် ဘုရားဖူးမြင်ကွင်း</p>
+              </div>
+              <div class="flex gap-2">
+                ${p.youtubeEmbedId && !p.useExternalVideoOnly ? `
+                  <button onclick="openVideoModal('${p.youtubeEmbedId}', '${p.name}', '${p.youtubeSearchUrl}')" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold">ဖွင့်ကြည့်ရန်</button>
+                ` : `
+                  <a href="${p.youtubeSearchUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold">YouTube တွင်ကြည့်ရန်</a>
+                `}
+              </div>
+            </div>
+          </section>
+        ` : `
+          <section class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            ${(p.photos || []).map((ph, i) => `
+              <div onclick="openLightbox(window._detailPhotos, ${i})" class="surface-card surface-card-hover rounded-2xl overflow-hidden cursor-pointer group">
+                <div class="aspect-[4/3] overflow-hidden relative bg-surface-2">
+                  <img src="${ph.url}" alt="${ph.caption}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                  <div class="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-black/65 text-[#F6DF9F] flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                  </div>
+                </div>
+                <p class="p-2.5 guide-text-sm text-secondary-adaptive truncate">${ph.caption || ''}</p>
+              </div>
+            `).join('')}
+          </section>
+        `}
+      `;
+    }
+
+    // =========================================================
+    // 8. ADMIN MODE (PIN LOCK, PIN CHANGER, MULTI-PHOTO DATA)
+    // =========================================================
+    function renderAdmin() {
+      if (!isAdminUnlocked) {
+        return `
+          <div class="max-w-sm mx-auto mt-8 surface-card rounded-3xl p-6 text-center">
+            <div class="w-16 h-16 rounded-2xl gold-btn flex items-center justify-center text-2xl mx-auto mb-4 shadow"><i class="fa-solid fa-lock"></i></div>
+            <h2 class="text-lg font-bold text-accent-adaptive mb-1">Admin / Developer Mode</h2>
+            <p class="guide-text-sm text-secondary-adaptive mb-5">App ပိုင်ရှင်တစ်ဦးတည်းသာ အချက်အလက် ပြင်ဆင်/ထည့်သွင်းနိုင်ရန် PIN ဖြင့် ကာကွယ်ထားပါသည်။</p>
+            <input id="adminPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="PIN နံပါတ်ရိုက်ထည့်ပါ" class="input-adaptive w-full text-center text-lg tracking-widest py-2.5 px-4 rounded-2xl mb-3" />
+            <button onclick="unlockAdmin()" class="w-full py-2.5 rounded-2xl gold-btn font-bold text-sm shadow">ဖွင့်လှစ်မည်</button>
+            <p class="text-[11px] text-muted-adaptive mt-4">ပုံသေ PIN: <strong class="text-accent-adaptive">1234</strong></p>
+          </div>
+        `;
+      }
+      if (editingPagodaId !== null) return renderAdminForm();
+
+      const storageUsed = getStorageUsageText();
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-accent-adaptive"><i class="fa-solid fa-user-gear text-[#C9932B] mr-1.5"></i>Data စီမံခန့်ခွဲမှု (Admin)</h2>
+            <p class="text-xs text-secondary-adaptive">စုစုပေါင်း ဘုရား (${pagodas.length}) ဆူ • Local Data အသုံးပြုမှု: <strong class="text-accent-adaptive">${storageUsed}</strong></p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="startAddPagoda()" class="px-3.5 py-2 rounded-xl gold-btn text-xs font-bold flex items-center gap-1.5 shadow"><i class="fa-solid fa-plus"></i> အသစ်ထည့်ရန်</button>
+            <button onclick="lockAdmin()" class="px-3.5 py-2 rounded-xl bg-surface-2 text-xs font-semibold flex items-center gap-1"><i class="fa-solid fa-lock"></i> ပိတ်ရန်</button>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs text-secondary-adaptive"><strong>Backup & Export (JSON):</strong> ဓာတ်ပုံ Data များပါဝင်သော ဖိုင်ကို ထုတ်ယူ/သွင်းယူနိုင်ပါသည်။</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="exportJson()" class="px-3 py-1.5 rounded-xl bg-surface-2 border border-gold-adaptive text-accent-adaptive text-xs font-bold"><i class="fa-solid fa-download mr-1"></i> Export JSON</button>
+            <label class="px-3 py-1.5 rounded-xl bg-surface-2 border border-gold-adaptive text-accent-adaptive text-xs font-bold cursor-pointer"><i class="fa-solid fa-upload mr-1"></i> Import JSON <input type="file" accept=".json" onchange="importJson(event)" class="hidden" /></label>
+            <button onclick="askResetDefaults()" class="px-3 py-1.5 rounded-xl bg-red-500/15 text-red-500 text-xs font-semibold">မူလအတိုင်းပြန်ထားရန်</button>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-4 mb-4">
+          <h3 class="text-xs sm:text-sm font-bold text-accent-adaptive mb-2.5"><i class="fa-solid fa-key text-[#C9932B] mr-1.5"></i>Admin PIN ပြောင်းလဲရန်</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="oldPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="လက်ရှိ PIN" class="input-adaptive px-3 py-2 rounded-xl text-xs" />
+            <input id="newPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="PIN အသစ် (၄-၆ လုံး)" class="input-adaptive px-3 py-2 rounded-xl text-xs" />
+            <input id="confirmNewPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="PIN အသစ် ထပ်ရိုက်ပါ" class="input-adaptive px-3 py-2 rounded-xl text-xs" />
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5">
+            <span class="text-[11px] text-muted-adaptive">မူလ PIN: <strong class="text-accent-adaptive">1234</strong></span>
+            <button onclick="changeAdminPin()" class="px-4 py-1.5 rounded-xl gold-btn text-xs font-bold shadow">PIN ပြောင်းမည်</button>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          ${pagodas.map(p => `
+            <div class="surface-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <h3 class="font-bold text-accent-adaptive text-sm truncate">${p.name}</h3>
+                <p class="text-[11px] text-muted-adaptive truncate">${p.location} • ဓာတ်ပုံ (${(p.photos || []).length})</p>
+              </div>
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <button onclick="startEditPagoda('${p.id}')" class="px-3 py-1.5 rounded-xl bg-surface-2 border border-gold-adaptive text-accent-adaptive text-xs font-bold"><i class="fa-solid fa-pen"></i> ပြင်ရန်</button>
+                <button onclick="askDeletePagoda('${p.id}', '${p.name}')" class="px-2.5 py-1.5 rounded-xl bg-red-500/15 text-red-500 text-xs"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderDraftPhotosGrid() {
+      if (!draftPhotos.length) {
+        return `<p class="text-xs text-muted-adaptive py-3 text-center">ဓာတ်ပုံ မထည့်ရသေးပါ။ အပေါ်ပါ ခလုတ်မှ ဖုန်း/ကွန်ပျူတာထဲမှ ပုံများကို တိုက်ရိုက်ရွေးထည့်နိုင်ပါသည်။</p>`;
+      }
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${draftPhotos.map((ph, idx) => `
+            <div class="flex items-center gap-2.5 p-2 rounded-2xl bg-surface-2 border border-gold-adaptive/30">
+              <img src="${ph.url}" alt="" class="w-16 h-14 rounded-xl object-cover flex-shrink-0 bg-black/20" />
+              <div class="flex-1 min-w-0 space-y-1">
+                <input
+                  type="text"
+                  value="${escapeAttr(ph.caption || '')}"
+                  oninput="draftPhotos[${idx}].caption = this.value"
+                  placeholder="ပုံအညွှန်း (Caption)"
+                  class="input-adaptive w-full px-2.5 py-1 rounded-lg text-xs"
+                />
+                <div class="flex items-center justify-between text-[10px] text-muted-adaptive">
+                  <span>${ph.url.startsWith('data:image/jpeg') ? 'Offline Data' : (ph.url.startsWith('data:image/svg') ? 'Default Art' : 'External URL')}</span>
+                  <button type="button" onclick="removeDraftPhoto(${idx})" class="text-red-500 font-bold hover:underline">
+                    <i class="fa-solid fa-trash mr-0.5"></i>ဖျက်
+                  </button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderAdminForm() {
+      const isNew = editingPagodaId === '__new__';
+      const p = isNew ? {
+        id: 'pagoda-' + Date.now(), order: pagodas.length, isShinKoShin: true, category: 'coastal', categoryLabel: 'လောင်းလုံး/ကမ်းခြေ',
+        name: '', subtitle: '', location: '', distance: '', travelTime: '', openingHours: 'နံနက် ၅:၀၀ မှ ညနေ ၆:၃၀ အထိ',
+        festivalDate: '', mapsUrl: '', youtubeSearchUrl: '', highlights: [], historyQuote: '',
+        historyChapters: [{ era: 'သမိုင်းခေတ်', title: '', body: '' }], routeSteps: [''], photos: []
+      } : pagodas.find(x => x.id === editingPagodaId);
+      const firstCh = (p.historyChapters && p.historyChapters[0]) || { era: '', title: '', body: '' };
+
+      return `
+        <div class="mb-4 flex items-center justify-between">
+          <h2 class="text-lg font-bold text-accent-adaptive">${isNew ? 'ဘုရားအသစ် ထည့်သွင်းရန်' : 'အချက်အလက် ပြင်ဆင်ရန်'}</h2>
+          <button onclick="editingPagodaId = null; render();" class="text-xs px-3 py-1.5 rounded-xl bg-surface-2 font-semibold">ပယ်ဖျက်မည်</button>
+        </div>
+        <form onsubmit="saveAdminForm(event)" class="surface-card rounded-3xl p-4 sm:p-5 space-y-4 text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-bold text-accent-adaptive mb-1">ဘုရားအမည် *</label><input id="fName" required value="${escapeAttr(p.name)}" class="input-adaptive w-full px-3 py-2 rounded-xl" /></div>
+            <div><label class="block text-xs font-bold text-accent-adaptive mb-1">ခေါင်းစဉ်ငယ်</label><input id="fSubtitle" value="${escapeAttr(p.subtitle)}" class="input-adaptive w-full px-3 py-2 rounded-xl" /></div>
+            <div><label class="block text-xs font-bold text-accent-adaptive mb-1">တည်နေရာ *</label><input id="fLocation" required value="${escapeAttr(p.location)}" class="input-adaptive w-full px-3 py-2 rounded-xl" /></div>
+            <div>
+              <label class="block text-xs font-bold text-accent-adaptive mb-1">အမျိုးအစား</label>
+              <select id="fCategory" class="input-adaptive w-full px-3 py-2 rounded-xl">
+                <option value="town" ${p.category === 'town' ? 'selected' : ''}>ထားဝယ်မြို့တွင်း/အနီး</option>
+                <option value="coastal" ${p.category === 'coastal' ? 'selected' : ''}>လောင်းလုံး/ကမ်းခြေ</option>
+                <option value="other" ${p.category === 'other' ? 'selected' : ''}>သရက်ချောင်း/အခြား</option>
+              </select>
+            </div>
+            <div><label class="block text-xs font-bold text-accent-adaptive mb-1">အကွာအဝေး</label><input id="fDistance" value="${escapeAttr(p.distance)}" class="input-adaptive w-full px-3 py-2 rounded-xl" /></div>
+            <div><label class="block text-xs font-bold text-accent-adaptive mb-1">ကြာချိန်</label><input id="fTravelTime" value="${escapeAttr(p.travelTime)}" class="input-adaptive w-full px-3 py-2 rounded-xl" /></div>
+            <div><label class="block text-xs font-bold text-accent-adaptive mb-1">ဖွင့်ချိန်/ပိတ်ချိန်</label><input id="fHours" value="${escapeAttr(p.openingHours)}" class="input-adaptive w-full px-3 py-2 rounded-xl" /></div>
+            <div><label class="block text-xs font-bold text-accent-adaptive mb-1">ပွဲတော်ရက်</label><input id="fFestival" value="${escapeAttr(p.festivalDate)}" class="input-adaptive w-full px-3 py-2 rounded-xl" /></div>
+          </div>
+
+          <!-- Multi-Photo Offline Data Manager -->
+          <div class="p-3.5 rounded-2xl bg-surface-2 border border-gold-adaptive/40 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs sm:text-sm font-bold text-accent-adaptive"><i class="fa-solid fa-images text-[#C9932B] mr-1.5"></i>ဓာတ်ပုံများ (Data အနေနဲ့ တိုက်ရိုက်သိမ်းရန်)</h3>
+                <p class="text-[11px] text-muted-adaptive">ပုံများကို ဖုန်း/ကွန်ပျူတာမှ ရွေးချယ်ပြီး အလိုအလျောက် ချုံ့ (Compress) ၍ App Data အဖြစ် သိမ်းဆည်းပါမည်။</p>
+              </div>
+              <label class="px-3.5 py-2 rounded-xl gold-btn text-xs font-bold cursor-pointer flex items-center gap-1.5 shadow">
+                <i class="fa-solid fa-cloud-arrow-up"></i> ဓာတ်ပုံများ ရွေးထည့်ရန်
+                <input type="file" accept="image/*" multiple onchange="handlePhotoFilesUpload(event)" class="hidden" />
+              </label>
+            </div>
+            <div id="draftPhotosContainer">
+              ${renderDraftPhotosGrid()}
+            </div>
+            <div class="pt-2 border-t border-gold-adaptive/20">
+              <label class="block text-[11px] text-muted-adaptive mb-1">အခြား Link မှ ထည့်လိုပါက (Optional)</label>
+              <div class="flex gap-2">
+                <input id="fFallbackPhotoUrl" type="url" placeholder="https://..." class="input-adaptive flex-1 px-3 py-1.5 rounded-xl text-xs" />
+                <button type="button" onclick="addFallbackPhotoUrl()" class="px-3 py-1.5 rounded-xl bg-surface-2 border border-gold-adaptive text-accent-adaptive text-xs font-bold">ထည့်မည်</button>
+              </div>
+            </div>
+          </div>
+
+          <div><label class="block text-xs font-bold text-accent-adaptive mb-1">သမိုင်းအနှစ်ချုပ် Quote</label><input id="fQuote" value="${escapeAttr(p.historyQuote)}" class="input-adaptive w-full px-3 py-2 rounded-xl" /></div>
+          <div class="p-3 bg-surface-2 rounded-2xl space-y-2">
+            <p class="text-xs font-bold text-accent-adaptive">သမိုင်းအခန်း (၁)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="fEra" value="${escapeAttr(firstCh.era)}" placeholder="ခေတ်" class="input-adaptive px-3 py-1.5 rounded-xl text-xs" />
+              <input id="fChTitle" value="${escapeAttr(firstCh.title)}" placeholder="ခေါင်းစဉ်" class="input-adaptive px-3 py-1.5 rounded-xl text-xs" />
+            </div>
+            <textarea id="fChBody" rows="3" class="input-adaptive w-full px-3 py-2 rounded-xl text-xs">${firstCh.body || ''}</textarea>
+          </div>
+          <div><label class="block text-xs font-bold text-accent-adaptive mb-1">လမ်းကြောင်း (တစ်ကြောင်းချင်း)</label><textarea id="fRoute" rows="2" class="input-adaptive w-full px-3 py-2 rounded-xl text-xs">${(p.routeSteps || []).join('\n')}</textarea></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-bold text-accent-adaptive mb-1">YouTube URL</label><input id="fYoutube" value="${escapeAttr(p.youtubeSearchUrl)}" class="input-adaptive w-full px-3 py-2 rounded-xl text-xs" /></div>
+            <div><label class="block text-xs font-bold text-accent-adaptive mb-1">Google Maps URL</label><input id="fMaps" value="${escapeAttr(p.mapsUrl)}" class="input-adaptive w-full px-3 py-2 rounded-xl text-xs" /></div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="editingPagodaId = null; render();" class="px-4 py-2 rounded-xl bg-surface-2 text-xs font-semibold">မသိမ်းတော့ပါ</button>
+            <button type="submit" class="px-5 py-2 rounded-xl gold-btn text-xs font-bold shadow">သိမ်းဆည်းမည်</button>
+          </div>
+        </form>
+      `;
+    }
+
+    // Compress uploaded image via Canvas to Base64 JPEG Data URL (max 1280px width, 0.78 quality)
+    function compressImageToDataUrl(file, maxWidth = 1280, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoFilesUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      showToast(`ဓာတ်ပုံ (${files.length}) ပုံကို Data အဖြစ် ပြောင်းနေပါသည်...`);
+      try {
+        for (const file of files) {
+          const dataUrl = await compressImageToDataUrl(file, 1280, 0.78);
+          draftPhotos.push({
+            url: dataUrl,
+            caption: (file.name || '').replace(/\.[^.]+$/, '')
+          });
+        }
+        const container = document.getElementById('draftPhotosContainer');
+        if (container) container.innerHTML = renderDraftPhotosGrid();
+        showToast(`ဓာတ်ပုံ (${files.length}) ပုံ ထည့်သွင်းပြီးပါပြီ`);
+      } catch (err) {
+        showToast('ဓာတ်ပုံဖတ်ရာတွင် အခက်အခဲရှိနေပါသည်');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    function addFallbackPhotoUrl() {
+      const input = document.getElementById('fFallbackPhotoUrl');
+      if (!input) return;
+      const url = input.value.trim();
+      if (!url) return;
+      draftPhotos.push({ url, caption: '' });
+      input.value = '';
+      const container = document.getElementById('draftPhotosContainer');
+      if (container) container.innerHTML = renderDraftPhotosGrid();
+    }
+
+    function removeDraftPhoto(idx) {
+      draftPhotos.splice(idx, 1);
+      const container = document.getElementById('draftPhotosContainer');
+      if (container) container.innerHTML = renderDraftPhotosGrid();
+    }
+
+    function escapeAttr(str) { return String(str || '').replace(/"/g, '&quot;'); }
+
+    function unlockAdmin() {
+      const val = document.getElementById('adminPinInput').value.trim();
+      if (val === getAdminPin()) { isAdminUnlocked = true; showToast('Admin Mode ဖွင့်လှစ်ပြီးပါပြီ'); render(); }
+      else showToast('PIN နံပါတ် မှားယွင်းနေပါသည်');
+    }
+
+    function lockAdmin() { isAdminUnlocked = false; editingPagodaId = null; render(); }
+
+    function changeAdminPin() {
+      const oldPin = document.getElementById('oldPinInput').value.trim();
+      const newPin = document.getElementById('newPinInput').value.trim();
+      const confirmPin = document.getElementById('confirmNewPinInput').value.trim();
+      if (oldPin !== getAdminPin()) return showToast('လက်ရှိ PIN နံပါတ် မှားယွင်းနေပါသည်');
+      if (!/^\d{4,6}$/.test(newPin)) return showToast('PIN အသစ်ကို ဂဏန်း ၄ လုံးမှ ၆ လုံးအထိ ရိုက်ထည့်ပါ');
+      if (newPin !== confirmPin) return showToast('PIN အသစ် နှစ်ခု မတူညီပါ');
+      try {
+        localStorage.setItem(PIN_STORAGE_KEY, newPin);
+        document.getElementById('oldPinInput').value = '';
+        document.getElementById('newPinInput').value = '';
+        document.getElementById('confirmNewPinInput').value = '';
+        showToast('Admin PIN ပြောင်းလဲပြီးပါပြီ');
+      } catch (e) { showToast('PIN သိမ်းဆည်းရာတွင် အခက်အခဲရှိနေပါသည်'); }
+    }
+
+    function startAddPagoda() {
+      editingPagodaId = '__new__';
+      draftPhotos = [];
+      render();
+    }
+
+    function startEditPagoda(id) {
+      editingPagodaId = id;
+      const p = pagodas.find(x => x.id === id);
+      draftPhotos = p && Array.isArray(p.photos) ? JSON.parse(JSON.stringify(p.photos)) : [];
+      render();
+    }
+
+    function saveAdminForm(e) {
+      e.preventDefault();
+      const catMap = { town: 'ထားဝယ်မြို့တွင်း/အနီး', coastal: 'လောင်းလုံး/ကမ်းခြေ', other: 'သရက်ချောင်း/အခြား' };
+      const cat = document.getElementById('fCategory').value;
+      const name = document.getElementById('fName').value.trim();
+      const location = document.getElementById('fLocation').value.trim();
+
+      const photosToSave = draftPhotos.length > 0
+        ? draftPhotos.map(ph => ({ url: ph.url, caption: (ph.caption || '').trim() || name }))
+        : [{ url: makePagodaArt(name, location), caption: name }];
+
+      const updated = {
+        id: editingPagodaId === '__new__' ? 'pagoda-' + Date.now() : editingPagodaId,
+        order: editingPagodaId === '__new__' ? pagodas.length : (pagodas.find(x => x.id === editingPagodaId)?.order || 0),
+        isShinKoShin: editingPagodaId === '__new__' ? true : (pagodas.find(x => x.id === editingPagodaId)?.isShinKoShin ?? true),
+        category: cat,
+        categoryLabel: catMap[cat],
+        name,
+        subtitle: document.getElementById('fSubtitle').value.trim(),
+        location,
+        distance: document.getElementById('fDistance').value.trim(),
+        travelTime: document.getElementById('fTravelTime').value.trim(),
+        openingHours: document.getElementById('fHours').value.trim(),
+        festivalDate: document.getElementById('fFestival').value.trim(),
+        historyQuote: document.getElementById('fQuote').value.trim(),
+        historyChapters: [{ era: document.getElementById('fEra').value.trim() || 'သမိုင်းခေတ်', title: document.getElementById('fChTitle').value.trim() || name, body: document.getElementById('fChBody').value.trim() }],
+        routeSteps: document.getElementById('fRoute').value.split('\n').map(s => s.trim()).filter(Boolean),
+        youtubeSearchUrl: document.getElementById('fYoutube').value.trim() || `https://www.youtube.com/results?search_query=${encodeURIComponent(name)}`,
+        mapsUrl: document.getElementById('fMaps').value.trim() || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' Dawei')}`,
+        useExternalVideoOnly: true,
+        highlights: editingPagodaId === '__new__' ? ['ထားဝယ်ဒေသ သမိုင်းဝင်ဘုရား'] : (pagodas.find(x => x.id === editingPagodaId)?.highlights || []),
+        photos: photosToSave
+      };
+
+      const prevBackup = JSON.parse(JSON.stringify(pagodas));
+      if (editingPagodaId === '__new__') {
+        pagodas.push(updated);
+      } else {
+        const idx = pagodas.findIndex(x => x.id === editingPagodaId);
+        if (idx !== -1) pagodas[idx] = { ...pagodas[idx], ...updated };
+      }
+
+      if (savePagodas()) {
+        showToast(editingPagodaId === '__new__' ? 'ဘုရားအသစ် ထည့်သွင်းပြီးပါပြီ' : 'အချက်အလက်နှင့် ဓာတ်ပုံများ သိမ်းဆည်းပြီးပါပြီ');
+        editingPagodaId = null;
+        render();
+      } else {
+        pagodas = prevBackup;
+      }
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(pagodas, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'dawei_shinkoshin_pagodas.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON ဖိုင် ထုတ်ယူပြီးပါပြီ');
+    }
+
+    function importJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            pagodas = parsed;
+            if (savePagodas()) {
+              showToast('JSON ဒေတာ သွင်းယူပြီးပါပြီ');
+              render();
+            }
+          } else showToast('JSON ဖိုင်ပုံစံ မမှန်ကန်ပါ');
+        } catch (err) { showToast('JSON ဖိုင်ဖတ်မရပါ'); }
+      };
+      reader.readAsText(file);
+    }
+
+    let _confirmAction = null;
+    function openConfirm(title, message, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      _confirmAction = onOk;
+      document.getElementById('confirmModal').classList.remove('hidden');
+      document.getElementById('confirmOkBtn').onclick = () => { if (_confirmAction) _confirmAction(); closeConfirm(); };
+    }
+    function closeConfirm() { document.getElementById('confirmModal').classList.add('hidden'); _confirmAction = null; }
+
+    function askDeletePagoda(id, name) {
+      openConfirm('ဖျက်ရန် အတည်ပြုပါ', `“${name}” ကို စာရင်းမှ ဖျက်ပစ်ရန် သေချာပါသလား?`, () => {
+        pagodas = pagodas.filter(p => p.id !== id); savePagodas(); showToast('ဖျက်ပစ်ပြီးပါပြီ'); render();
+      });
+    }
+
+    function askResetDefaults() {
+      openConfirm('မူလအတိုင်း ပြန်ထားရန်', 'ပြင်ဆင်ထားသမျှကို ဖျက်ပြီး မူလ ဘုရား (၁၀) ဆူ ဒေတာအတိုင်း ပြန်ထားမည်လား?', () => {
+        pagodas = JSON.parse(JSON.stringify(DEFAULT_PAGODAS)); savePagodas(); showToast('မူလဒေတာအတိုင်း ပြန်ထားပြီးပါပြီ'); render();
+      });
+    }
+
+    // =========================================================
+    // 9. LIGHTBOX & VIDEO MODALS
+    // =========================================================
+    function openLightbox(items, startIndex = 0) {
+      if (!items || !items.length) return;
+      lightboxItems = items; lightboxIndex = startIndex; isZoomed = false;
+      updateLightboxUI();
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function updateLightboxUI() {
+      const item = lightboxItems[lightboxIndex];
+      const img = document.getElementById('lightboxImage');
+      img.src = item.url; img.classList.remove('zoomed'); isZoomed = false;
+      document.getElementById('zoomIcon').className = 'fa-solid fa-magnifying-glass-plus text-sm';
+      const zl = document.getElementById('zoomLabel');
+      if (zl) zl.textContent = 'ချဲ့ကြည့်မည်';
+      document.getElementById('lightboxCounter').textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
+      document.getElementById('lightboxTitle').textContent = item.pagodaName || '';
+      document.getElementById('lightboxCaption').textContent = item.caption || '';
+    }
+
+    function toggleLightboxZoom() {
+      const img = document.getElementById('lightboxImage');
+      isZoomed = !isZoomed;
+      img.classList.toggle('zoomed', isZoomed);
+      document.getElementById('zoomIcon').className = isZoomed ? 'fa-solid fa-magnifying-glass-minus text-sm' : 'fa-solid fa-magnifying-glass-plus text-sm';
+      const zl = document.getElementById('zoomLabel');
+      if (zl) zl.textContent = isZoomed ? 'ပြန်ချုံ့မည်' : 'ချဲ့ကြည့်မည်';
+    }
+
+    function nextLightbox() { lightboxIndex = (lightboxIndex + 1) % lightboxItems.length; updateLightboxUI(); }
+    function prevLightbox() { lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length; updateLightboxUI(); }
+    function closeLightbox() { document.getElementById('lightboxModal').classList.add('hidden'); }
+
+    function openVideoModal(embedId, title, externalUrl) {
+      document.getElementById('videoModalTitle').textContent = title;
+      document.getElementById('videoIframe').src = `https://www.youtube.com/embed/${embedId}?autoplay=1`;
+      document.getElementById('videoExternalLink').href = externalUrl;
+      document.getElementById('videoModal').classList.remove('hidden');
+    }
+
+    function closeVideoModal() {
+      document.getElementById('videoIframe').src = '';
+      document.getElementById('videoModal').classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme(currentTheme, false);
+      applyFontScale(currentFontScaleIndex, false);
+      render();
+    });
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('SW registration failed:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
